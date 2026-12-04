@@ -41,7 +41,7 @@
     "@nestjs/common": ">=10"
   },
   "devDependencies": {
-    "@clickhouse/client": "1.23.1",
+    "@clickhouse/client": "1.25.0",
     "@dudousxd/nestjs-catalog": "workspace:*",
     "@nestjs/common": "11.2.7",
     "@types/node": "25.9.12",
