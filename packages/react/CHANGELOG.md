@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-catalog-react
 
+## 0.37.2
+
+### Patch Changes
+
+- fix(deps): update dependency tailwind-merge to v3.7.2 ([#275](https://github.com/DavideCarvalho/nestjs-catalog/issues/275))
+
 ## 0.37.1
 
 ### Patch Changes
