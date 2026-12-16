@@ -42,7 +42,7 @@
     "@nestjs/common": ">=10"
   },
   "devDependencies": {
-    "@dudousxd/nestjs-catalog": "^0.37.0",
+    "@dudousxd/nestjs-catalog": "workspace:*",
     "@mikro-orm/core": "^7.2.14",
     "@mikro-orm/decorators": "^7.2.14",
     "@mikro-orm/mysql": "^7.2.14",
