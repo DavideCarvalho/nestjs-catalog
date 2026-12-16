@@ -8,6 +8,7 @@ overrides:
   better-sqlite3: 12.11.1
 
 allowBuilds:
+  protobufjs: false
   '@biomejs/biome': true
   '@nestjs/core': true
   '@swc/core': true
