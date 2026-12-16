@@ -92,10 +92,7 @@ function storedRelease(version: number, overrides: Partial<WorkflowReleaseRow> =
  * instead would be a different query and would quietly pass a store that had
  * stopped deriving the key.
  */
-function entityManager(rows: {
-  workflow?: WorkflowRow;
-  releases?: WorkflowReleaseRow[];
-}): {
+function entityManager(rows: { workflow?: WorkflowRow; releases?: WorkflowReleaseRow[] }): {
   em: EntityManager;
   flushed: Array<Record<string, unknown>>;
   deletes: Array<{ entity: unknown; where: Record<string, unknown> }>;

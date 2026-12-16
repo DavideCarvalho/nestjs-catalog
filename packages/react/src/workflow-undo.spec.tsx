@@ -43,15 +43,15 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { installCodeSurfaceDom } from '../../../test/jsdom-code-surface';
-import { WorkflowCanvas } from './WorkflowCanvas';
 import { CatalogProvider, type CatalogTransport } from './context';
+import { WorkflowCanvas } from './WorkflowCanvas';
 import {
   type HistoricDraft,
-  UNDO_DEPTH,
   isTypingTarget,
   nodeEditAction,
   reverted,
   snapshotOf,
+  UNDO_DEPTH,
   undone,
   withEdit,
 } from './workflow/history';

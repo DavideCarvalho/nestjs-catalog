@@ -1,4 +1,4 @@
-import { type IncomingMessage, get as httpGet } from 'node:http';
+import { get as httpGet, type IncomingMessage } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { DynamicModule, INestApplication } from '@nestjs/common';
 import { Injectable } from '@nestjs/common';
@@ -309,6 +309,33 @@ function drain(response: IncomingMessage): Promise<string> {
   });
 }
 
+/**
+ * Everything on a response up to the socket closing, whether cleanly or aborted.
+ *
+ * Nest's StreamableFile adapter destroys a response whose source fails after
+ * headers went out, so the client cannot mistake a truncated body for a
+ * complete one. The bytes that arrived still arrived; the abort is the end.
+ */
+function drainUntilClosed(response: IncomingMessage): Promise<string> {
+  return new Promise((resolve) => {
+    let text = '';
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      resolve(text);
+    };
+    response.setEncoding('utf8');
+    response.on('data', (chunk: string) => {
+      text += chunk;
+    });
+    response.on('end', finish);
+    response.on('error', finish);
+    response.on('aborted', finish);
+    response.on('close', finish);
+  });
+}
+
 /** The first chunk of body, and nothing after it. */
 function firstChunk(response: IncomingMessage): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -561,7 +588,7 @@ describe('exporting a saved query as CSV', () => {
     app = await boot(new FailingStore(3));
 
     const response = await open(app);
-    const body = await drain(response);
+    const body = await drainUntilClosed(response);
 
     expect(response.statusCode).toBe(200);
     expect(body.startsWith('n,payload\r\n')).toBe(true);

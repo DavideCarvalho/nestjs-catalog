@@ -56,9 +56,9 @@
  * them that this file's opening paragraph is about.
  */
 import {
-  UnsafeIdentifierError,
   assertSafeIdentifier,
   physicalColumn,
+  UnsafeIdentifierError,
 } from '@dudousxd/nestjs-catalog';
 // `toPhysicalName` — the *repair*, not the rule — stays the adapter's. It is a
 // name-shaped thing a store would accept, offered as a suggestion, and a

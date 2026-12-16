@@ -1,5 +1,5 @@
 import { DecryptCommand, GenerateDataKeyCommand } from '@aws-sdk/client-kms';
-import { CHECK_CLOUDTRAIL, CatalogKmsVaultError, isPermanentKmsFailure } from './errors';
+import { CatalogKmsVaultError, CHECK_CLOUDTRAIL, isPermanentKmsFailure } from './errors';
 
 /**
  * The two KMS calls this package makes, and nothing else.

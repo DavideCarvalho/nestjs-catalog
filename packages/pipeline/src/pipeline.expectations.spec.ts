@@ -14,15 +14,15 @@ import {
   type CatalogTransform,
   type CatalogWriteStore,
   type ConnectorRun,
+  channelNameFor,
   REQUIRED_SCOPES,
   REQUIRES_HUMAN,
   type SnapshotRef,
   type StoredLoadExpectation,
-  channelNameFor,
 } from '@dudousxd/nestjs-catalog';
 import { pipelineExpectationRoutes } from '@dudousxd/nestjs-catalog/client';
-import { type CanActivate, type ExecutionContext, Injectable, Module } from '@nestjs/common';
 import type { INestApplication } from '@nestjs/common';
+import { type CanActivate, type ExecutionContext, Injectable, Module } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

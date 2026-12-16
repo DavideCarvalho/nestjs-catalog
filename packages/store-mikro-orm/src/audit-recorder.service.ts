@@ -1,8 +1,8 @@
 import { subscribe, unsubscribe } from 'node:diagnostics_channel';
 import {
-  CATALOG_EVENTS,
   CATALOG_EVENT_PHASE,
   CATALOG_EVENT_PHASE_FALLBACK,
+  CATALOG_EVENTS,
   CATALOG_LIB,
   CATALOG_WORKSPACE_STORE,
   type CatalogAuditEvent,
@@ -13,9 +13,9 @@ import {
   type CatalogTraceTotals,
   type CatalogUnlinkedList,
   type CatalogWorkspaceStore,
-  type TraceQuery,
   channelNameFor,
   isCatalogTraceOutcome,
+  type TraceQuery,
   traceOutcomeFilter,
 } from '@dudousxd/nestjs-catalog';
 import type { EntityManager } from '@mikro-orm/sql';

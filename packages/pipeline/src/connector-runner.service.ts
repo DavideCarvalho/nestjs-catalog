@@ -4,8 +4,8 @@ import {
   type CatalogPipelineStore,
   type CatalogTransform,
   type ConnectorRun,
-  SubprocessTransformRunner,
   emitCatalog,
+  SubprocessTransformRunner,
   supportsTransformStreaming,
   transformMode,
 } from '@dudousxd/nestjs-catalog';
@@ -19,9 +19,9 @@ import {
 } from '@nestjs/common';
 import { closeAbandonedAttempts } from './abandoned-runs';
 import {
+  allowlistedCodeEnv,
   CATALOG_PIPELINE_ENVIRONMENT,
   type CatalogEnvironmentNameResolver,
-  allowlistedCodeEnv,
   codeContext,
   namedEnvironment,
 } from './code-context';
@@ -30,10 +30,10 @@ import { CatalogStorage } from './media-storage';
 import { PublishService } from './publish.service';
 import { capLines, redactLines, redactSecrets } from './run-logs';
 import {
-  type RecordStream,
-  SOURCES,
   applyConnection,
+  type RecordStream,
   resolveSecret,
+  SOURCES,
   toRecordStream,
 } from './sources';
 

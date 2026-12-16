@@ -3,10 +3,10 @@ import { CatalogRegistry } from '@dudousxd/nestjs-catalog';
 import { BadRequestException, Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import {
   DEFAULT_COMPARE_PAGE_SIZE,
-  type FanoutComparison,
-  type FanoutSideDigest,
   digestSide,
   explainComparison,
+  type FanoutComparison,
+  type FanoutSideDigest,
   keyProperties,
 } from './compare';
 import { emitFanout } from './events';

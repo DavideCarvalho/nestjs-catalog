@@ -3,10 +3,10 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { CatalogStorage } from './media-storage';
 import { redactSecrets } from './run-logs';
 import {
-  type StorageManagerLike,
   importOptional,
   namedDisk,
   resolveSecretEnv,
+  type StorageManagerLike,
   unknownDiskDetail,
 } from './sources';
 

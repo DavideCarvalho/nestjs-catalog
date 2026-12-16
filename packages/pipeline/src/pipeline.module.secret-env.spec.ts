@@ -6,8 +6,8 @@ import { CatalogPipelineModule } from './pipeline.module';
 import { CATALOG_PIPELINE_EM, CATALOG_PIPELINE_REGISTRY } from './seams';
 import {
   ALLOW_EVERY_SECRET_ENV,
-  SECRET_ENV_ALLOW_VAR,
   installSecretEnvAllowlist,
+  SECRET_ENV_ALLOW_VAR,
   secretEnvAllowlist,
 } from './secret-env-allowlist';
 import { resolveSecretEnv } from './sources';

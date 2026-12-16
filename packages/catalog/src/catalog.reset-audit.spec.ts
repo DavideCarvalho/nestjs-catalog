@@ -3,8 +3,8 @@ import type { EntityProperty } from '@mikro-orm/core';
 import { EntityMetadata, MetadataStorage, MikroORM, ReferenceKind } from '@mikro-orm/core';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
-  CATALOG_EVENTS,
   CATALOG_EVENT_PHASE,
+  CATALOG_EVENTS,
   catalogEventPhase,
   channelNameFor,
 } from './catalog.events';

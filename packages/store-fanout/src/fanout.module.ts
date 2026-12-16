@@ -1,10 +1,10 @@
 import { CATALOG_STORE } from '@dudousxd/nestjs-catalog';
 import { type DynamicModule, Module } from '@nestjs/common';
 import {
+  asWriteStore,
   FanoutCatalogStore,
   type FanoutFollower,
   type FanoutPrimary,
-  asWriteStore,
 } from './fanout.store';
 import { type CatalogFanoutJournal, FileFanoutJournal } from './journal';
 import { CatalogFanoutMigration } from './migration';

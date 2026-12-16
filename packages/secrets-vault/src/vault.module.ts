@@ -3,8 +3,8 @@ import { type DynamicModule, type InjectionToken, Module, type Provider } from '
 import {
   CATALOG_VAULT_SECRETS_OPTIONS,
   type ResolvedVaultOptions,
-  type VaultTransitSecretVaultOptions,
   resolveOptions,
+  type VaultTransitSecretVaultOptions,
 } from './options';
 import { VaultTransitSecretVault } from './vault.secrets';
 

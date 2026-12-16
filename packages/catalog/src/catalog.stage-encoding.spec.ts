@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
-  STAGE_ENCODING,
-  STAGE_ENCODING_VERSION,
   classifyStagePayload,
   decodeStageRows,
   encodeStageRows,
   isColumnarStageBatch,
+  STAGE_ENCODING,
+  STAGE_ENCODING_VERSION,
 } from './catalog.stage-encoding';
 
 /**

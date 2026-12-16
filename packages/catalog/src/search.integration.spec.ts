@@ -26,8 +26,8 @@ import {
   type CatalogAuditEvent,
   type CatalogWorkspaceStore,
   type Dashboard,
-  type SaveQueryInput,
   type SavedQuery,
+  type SaveQueryInput,
 } from './catalog.workspace';
 import type { CatalogSearchHit, CatalogSearchResponse } from './search.types';
 

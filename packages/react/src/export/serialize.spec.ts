@@ -258,7 +258,7 @@ describe('serializeSvg', () => {
     child(svg, 'rect', { class: 'bar' });
     document.body.appendChild(svg);
 
-    expect(serializeSvg(svg).markup).toContain('fill:#38bdf8');
+    expect(serializeSvg(svg).markup).toContain('fill:rgb(56, 189, 248)');
   });
 
   // The end-to-end case — a class whose `fill` is `var(--accent)` — cannot be written here:

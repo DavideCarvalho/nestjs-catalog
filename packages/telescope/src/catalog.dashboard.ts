@@ -1,6 +1,6 @@
 import type { Column, DashboardSpec } from '@dudousxd/nestjs-telescope';
-import { TRACE_HREF } from './catalog-trace-providers.js';
 import { DEFAULT_SINCE_HOURS } from './catalog.shared.js';
+import { TRACE_HREF } from './catalog-trace-providers.js';
 
 /** Options for {@link catalogDashboard}. */
 export interface CatalogDashboardOptions {

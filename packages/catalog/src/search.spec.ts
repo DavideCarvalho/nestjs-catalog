@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import type { CatalogPrincipal } from './catalog.principal';
 import type { CatalogObjectTypeDef, CatalogPropertyDef } from './catalog.types';
 import {
+  bestMatch,
   DEFAULT_SEARCH_LIMIT,
   MAX_SEARCH_LIMIT,
-  bestMatch,
   maySearch,
   searchCatalog,
   visibleToPrincipal,

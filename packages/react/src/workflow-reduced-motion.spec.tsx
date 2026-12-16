@@ -28,8 +28,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { installCodeSurfaceDom } from '../../../test/jsdom-code-surface';
-import { WorkflowCanvas } from './WorkflowCanvas';
 import { CatalogProvider, type CatalogTransport } from './context';
+import { WorkflowCanvas } from './WorkflowCanvas';
 import { flowingEdgeIds } from './workflow/graph';
 import type { WorkflowEdge, WorkflowRunNode } from './workflow/model';
 

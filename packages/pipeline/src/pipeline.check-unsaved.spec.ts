@@ -3,8 +3,8 @@ import {
   CATALOG_STORE,
   type CatalogPrincipal,
   type CatalogScope,
-  REQUIRED_SCOPES,
   hasScope,
+  REQUIRED_SCOPES,
 } from '@dudousxd/nestjs-catalog';
 import type { INestApplication } from '@nestjs/common';
 import { type CanActivate, type ExecutionContext, Injectable, Module } from '@nestjs/common';

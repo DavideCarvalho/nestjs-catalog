@@ -6,11 +6,11 @@ import {
   type CatalogObjectTypeDef,
   type CatalogReadStore,
   type ConnectorKind,
-  SOURCE_FORMATS,
-  type SnapshotRef,
-  type SourceFormat,
   catalogSnapshotRefusal,
   isSourceFormat,
+  type SnapshotRef,
+  SOURCE_FORMATS,
+  type SourceFormat,
   supportsSnapshotLookup,
   supportsSnapshotStreams,
   unreachableSourceFormat,
@@ -29,8 +29,8 @@ import { admitsSecretEnv, credentialUnavailable, secretEnvAllowlist } from './se
 import { parquetRecords } from './source-parquet';
 import {
   type LocalPayload,
-  type PayloadLimits,
   localPayload,
+  type PayloadLimits,
   payloadChunks,
   spool,
 } from './source-payloads';

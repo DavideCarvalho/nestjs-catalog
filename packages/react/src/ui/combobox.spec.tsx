@@ -25,7 +25,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { type ComboOption, ComboboxField } from './combobox';
+import { ComboboxField, type ComboOption } from './combobox';
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean;

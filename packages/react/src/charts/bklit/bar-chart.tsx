@@ -14,9 +14,9 @@ import { ParentSize } from '@visx/responsive';
 import { scaleBand, scaleLinear } from '@visx/scale';
 import type { Transition } from 'motion/react';
 import {
+  memo,
   type ReactElement,
   type ReactNode,
-  memo,
   useCallback,
   useEffect,
   useMemo,
@@ -25,8 +25,8 @@ import {
 } from 'react';
 import { cn } from '../../cn.js';
 import { DEFAULT_ANIMATION_EASING } from './animation.js';
-import { topSquareCenterY } from './bar-squares-layout.js';
 import type { BarProps } from './bar.js';
+import { topSquareCenterY } from './bar-squares-layout.js';
 import {
   forEachChartChild,
   isChartClipPassthrough,
@@ -605,6 +605,7 @@ const ChartCore = memo(function ChartCore({
         <rect fill="transparent" height={height} width={width} x={0} y={0} />
 
         {/* Chart interaction area (a11y/noStaticElementInteractions is a biome 2 rule) */}
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: SVG chart hover interaction */}
         <g
           onMouseLeave={canInteract ? handleMouseLeave : undefined}
           onMouseMove={canInteract ? handleMouseMove : undefined}

@@ -1,4 +1,4 @@
-import { type SecretContext, isSealedSecret } from '@dudousxd/nestjs-catalog';
+import { isSealedSecret, type SecretContext } from '@dudousxd/nestjs-catalog';
 import { describe, expect, it } from 'vitest';
 import { fakeTransitVault } from '../test/fake-vault';
 import { staticToken } from './auth';

@@ -32,8 +32,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CatalogManager } from './CatalogManager';
-import { ObjectExplorer } from './ObjectExplorer';
 import { CatalogProvider, type CatalogTransport } from './context';
+import { ObjectExplorer } from './ObjectExplorer';
 
 declare global {
   // React refuses to believe a test is a test without this, and warns on every state update.

@@ -2,14 +2,14 @@ import type { CatalogAuditEvent } from '@dudousxd/nestjs-catalog/client';
 import { useQuery } from '@tanstack/react-query';
 import { List, Waypoints } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { cn } from './cn.js';
+import { useCatalogClient } from './context.js';
 import {
   CATALOG_EVENT_META,
   type CatalogTraceSource,
-  TraceExplorer,
   eventMeta,
+  TraceExplorer,
 } from './TraceExplorer.js';
-import { cn } from './cn.js';
-import { useCatalogClient } from './context.js';
 import { Select } from './ui/select.js';
 import { Tooltip, TooltipProvider } from './ui/tooltip.js';
 

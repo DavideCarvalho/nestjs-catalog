@@ -3,10 +3,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { stubFetch, stubReplying, stubSequence } from '../test/fake-vault';
-import { VaultSession, appRoleAuth, kubernetesAuth, staticToken } from './auth';
+import { appRoleAuth, kubernetesAuth, staticToken, VaultSession } from './auth';
 import { VaultTransitError } from './errors';
-import { VaultHttp } from './http';
 import type { VaultFetch } from './http';
+import { VaultHttp } from './http';
 
 /**
  * Getting a token, keeping it, and noticing when it stopped working.

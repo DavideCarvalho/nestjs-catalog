@@ -3,7 +3,7 @@ import { writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { type ObjectStore, localObjectStore } from './object-store';
+import { localObjectStore, type ObjectStore } from './object-store';
 
 let root: string;
 let store: ObjectStore;

@@ -9,13 +9,13 @@ import type { CatalogObjectTypeDef } from '@dudousxd/nestjs-catalog';
 // note at the top of `mysql-harness.ts` for why this is not a relative path and
 // not a workspace link.
 import {
+  catalogStoreEntities,
+  ensureCatalogSchema,
   ObjectTypeRow,
   POSTGRES_DIALECT,
   PostgresWarehouseStore,
   PropertyRow,
   StoredCatalogRegistry,
-  catalogStoreEntities,
-  ensureCatalogSchema,
   tableFor,
   toPhysicalName,
 } from '@dudousxd/nestjs-catalog-store-mikro-orm';

@@ -1,18 +1,18 @@
 import {
-  CONNECTOR_KINDS,
   type CatalogConnection,
   type CatalogConnector,
+  CONNECTOR_KINDS,
 } from '@dudousxd/nestjs-catalog';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { installSecretEnvAllowlist } from './secret-env-allowlist';
 import {
-  type FetchContext,
-  SOURCES,
   applyConnection,
+  type FetchContext,
   fetchInline,
   importOptional,
   resolveSecret,
   resolveSecretEnv,
+  SOURCES,
   toFetchResult,
 } from './sources';
 

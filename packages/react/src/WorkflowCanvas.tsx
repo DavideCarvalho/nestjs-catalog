@@ -1,3 +1,4 @@
+/// <reference path="./styles.d.ts" />
 import type {
   CatalogConnection,
   CatalogTransform,
@@ -11,12 +12,12 @@ import {
   ConnectionLineType,
   Controls,
   type EdgeChange,
+  type EdgeChangeset,
   MiniMap,
   type NodeChange,
-  NodeToolbar,
+  type NodeChangeset,
   type OnConnectEnd,
   Panel,
-  Position,
   ReactFlow,
   ReactFlowProvider,
   useReactFlow,
@@ -41,12 +42,10 @@ import {
   GitBranch,
   Info,
   LayoutGrid,
-  Link2,
   Loader2,
   Maximize2,
   Minimize2,
   PanelRight,
-  Play,
   Plug,
   Plus,
   Repeat,
@@ -62,31 +61,31 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { connectionOptionsFor } from './ConnectionPanel.js';
-import { TransformEditor } from './TransformEditor.js';
 import { cn } from './cn.js';
-import { type WorkflowRunOptions, catalogQueryKeys, useCatalogClient } from './context.js';
+import { catalogQueryKeys, useCatalogClient, type WorkflowRunOptions } from './context.js';
 import {
   type ConnectorSchemaDiscovery,
   type DiscoveredTypeDraft,
+  narrowDiscovery,
   type SchemaDiscoveryBridge,
   SchemaDiscoveryPanel,
-  narrowDiscovery,
 } from './schema-discovery.js';
 import { SourceConnectionCreator } from './source-connection.js';
 import {
   INLINE_CONNECTION,
   KIND_OPTIONS,
   ReadModeFields,
+  readsIncrementally,
   type SourceDraft,
   SourceFields,
-  readsIncrementally,
   sourceConfigFrom,
   sourceDraftFrom,
   toConnectorKind,
   usesConnection,
 } from './source-fields.js';
+import { TransformEditor } from './TransformEditor.js';
 import { Button } from './ui/button.js';
-import { type ComboOption, ComboboxField } from './ui/combobox.js';
+import { ComboboxField, type ComboOption } from './ui/combobox.js';
 import { ConfirmDialog } from './ui/dialog.js';
 import { FieldGroup, TextAreaField, TextField } from './ui/field.js';
 import { Select, SelectField, type SelectOption } from './ui/select.js';
@@ -94,11 +93,11 @@ import { Sheet } from './ui/sheet.js';
 import { Switch } from './ui/switch.js';
 import { Tooltip, TooltipProvider } from './ui/tooltip.js';
 import {
+  buildCanvasMenu,
   type CanvasMenuActions,
   type CanvasMenuContext,
   type CanvasMenuSection,
   type CanvasMenuTarget,
-  buildCanvasMenu,
   deleteCost,
 } from './workflow/canvas-menu.js';
 import {
@@ -111,19 +110,17 @@ import {
 } from './workflow/create.js';
 import { WorkflowEdgeProvider, workflowEdgeTypes } from './workflow/edges.js';
 import {
-  NODE_HEIGHT,
-  NODE_WIDTH,
-  type NodeDescriptions,
-  type WorkflowFlowEdge,
-  type WorkflowFlowNode,
   defaultLabel,
   describeFilterPredicate,
   flowingEdgeIds,
   layout,
   layoutIfUnarranged,
+  type NodeDescriptions,
   nextPosition,
   toFlowEdges,
   toFlowNodes,
+  type WorkflowFlowEdge,
+  type WorkflowFlowNode,
 } from './workflow/graph.js';
 import {
   type EditAction,
@@ -148,10 +145,29 @@ import {
 } from './workflow/lifecycle.js';
 import { CanvasContextMenu, type MenuAnchorRect, NodeActionsToolbar } from './workflow/menu.js';
 import {
+  aggregateRefusals,
   type CallableWorkflowBlock,
   type CallableWorkflowRef,
   type CatalogWorkflow,
+  callableWorkflowBlock,
+  describeDurability,
+  isWorkflowAggregateFunction,
+  isWorkflowBranchLabel,
+  isWorkflowFilterOperator,
+  isWorkflowFilterPredicateKind,
+  isWorkflowLookupUnmatched,
+  isWorkflowNodeKind,
+  isWorkflowPredicateKind,
+  isWorkflowRenameUnnamed,
+  lookupConfigRefusals,
+  newLocalId,
+  nodeName,
+  producedTypes,
+  renameColumnRefusals,
   type StorageAvailability,
+  unreachableFilterPredicateKind,
+  unreachableNodeKind,
+  unreachablePredicateKind,
   WORKFLOW_AGGREGATE_FUNCTIONS,
   WORKFLOW_AGGREGATE_MAX_AGGREGATES,
   WORKFLOW_AGGREGATE_MAX_GROUP_BY,
@@ -190,26 +206,6 @@ import {
   type WorkflowSinkNode,
   type WorkflowSourceNode,
   type WorkflowTransformNode,
-  aggregateRefusals,
-  callableWorkflowBlock,
-  describeDurability,
-  isWorkflowAggregateFunction,
-  isWorkflowBranchLabel,
-  isWorkflowFilterOperator,
-  isWorkflowFilterPredicateKind,
-  isWorkflowLookupUnmatched,
-  isWorkflowNodeKind,
-  isWorkflowPredicateKind,
-  isWorkflowRenameUnnamed,
-  lookupConfigRefusals,
-  newLocalId,
-  nodeName,
-  producedTypes,
-  renameColumnRefusals,
-  unreachableFilterOperator,
-  unreachableFilterPredicateKind,
-  unreachableNodeKind,
-  unreachablePredicateKind,
   workflowAggregateMaxGroups,
   workflowAggregateNeedsColumn,
   workflowAggregateOutputColumns,
@@ -227,24 +223,24 @@ import { removeNodes, wiresOn } from './workflow/removal.js';
 import { RunsAsPanel } from './workflow/runs.js';
 import type { ShapeKnowledge, SourceShape } from './workflow/shape.js';
 import {
-  type WorkflowProblem,
-  type WorkflowProblemCode,
   canConnect,
   edgeId,
   hasBlockingProblem,
   problemsByNode,
   validateWorkflow,
+  type WorkflowProblem,
+  type WorkflowProblemCode,
 } from './workflow/validate.js';
 import {
   PendingWireLine,
+  useClickWiring,
   WiringHint,
   type WorkflowWiring,
-  useClickWiring,
 } from './workflow/wiring.js';
 
 const MUTED = 'text-zinc-400 dark:text-zinc-500';
 const RULE = 'border-zinc-200 dark:border-zinc-800';
-const PANEL = 'bg-white dark:bg-zinc-900';
+const _PANEL = 'bg-white dark:bg-zinc-900';
 /**
  * A card INSIDE a floating panel.
  *
@@ -1755,8 +1751,8 @@ function GraphSurface({
   flowEdges: WorkflowFlowEdge[];
   onInspect: (id: string) => void;
   onEditCode: (id: string) => void;
-  onNodesChange: (changes: NodeChange<WorkflowFlowNode>[]) => void;
-  onEdgesChange: (changes: EdgeChange<WorkflowFlowEdge>[]) => void;
+  onNodesChange: (changes: NodeChangeset<WorkflowFlowNode>) => void;
+  onEdgesChange: (changes: EdgeChangeset<WorkflowFlowEdge>) => void;
   onConnect: (connection: Connection) => void;
   isValidConnection: (candidate: { source: string | null; target: string | null }) => boolean;
   onConnectEnd: OnConnectEnd;
@@ -2515,7 +2511,8 @@ function Canvas({
    * does not match what was on screen.
    */
   const onNodesChange = useCallback(
-    (changes: NodeChange<WorkflowFlowNode>[]) => {
+    (changeset: NodeChangeset<WorkflowFlowNode>) => {
+      const changes = changeset.toArray();
       setSelectedNodeIds((current) => nextSelection(current, changes));
 
       const { positions, removed } = nodeMovesAndRemovals(changes);
@@ -2570,7 +2567,8 @@ function Canvas({
   );
 
   const onEdgesChange = useCallback(
-    (changes: EdgeChange<WorkflowFlowEdge>[]) => {
+    (changeset: EdgeChangeset<WorkflowFlowEdge>) => {
+      const changes = changeset.toArray();
       setSelectedEdgeIds((current) => nextSelection(current, changes));
       const removed = new Set(
         changes.filter((change) => change.type === 'remove').map((c) => c.id),
@@ -3797,11 +3795,7 @@ function AddButton({
  * three in the morning. Kept to one line so it costs the canvas as little
  * height as a fact this important can be said in.
  */
-function DurabilityBanner({
-  durability,
-}: {
-  durability: ReturnType<typeof describeDurability>;
-}) {
+function DurabilityBanner({ durability }: { durability: ReturnType<typeof describeDurability> }) {
   const tone =
     durability.state === 'durable'
       ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300'
@@ -4304,13 +4298,7 @@ function NothingDrawnYet() {
   );
 }
 
-function CanvasFailure({
-  error,
-  onRetry,
-}: {
-  error: unknown;
-  onRetry: () => void;
-}) {
+function CanvasFailure({ error, onRetry }: { error: unknown; onRetry: () => void }) {
   return (
     <div className="flex h-full w-full items-center justify-center bg-red-50 px-6 dark:bg-red-950/30">
       <div className="max-w-md text-center">

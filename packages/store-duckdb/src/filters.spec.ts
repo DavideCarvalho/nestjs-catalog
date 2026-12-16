@@ -1,5 +1,5 @@
-import { CATALOG_FILTER_OPERATORS } from '@dudousxd/nestjs-catalog';
 import type { CatalogPropertyDef, CatalogResolvedFilter } from '@dudousxd/nestjs-catalog';
+import { CATALOG_FILTER_OPERATORS } from '@dudousxd/nestjs-catalog';
 import { describe, expect, it } from 'vitest';
 import { predicateFor } from './filters';
 

@@ -15,10 +15,10 @@ import { MySqlPipelineStore } from './pipeline.store';
  * make are answered — a stub that invented a plausible row for a query these
  * methods do not run would be asserting against fiction.
  */
-function entityManager(rows: {
-  connector?: ConnectorRow;
-  connection?: ConnectionRow;
-}): { em: EntityManager; flushed: Array<Record<string, unknown>> } {
+function entityManager(rows: { connector?: ConnectorRow; connection?: ConnectionRow }): {
+  em: EntityManager;
+  flushed: Array<Record<string, unknown>>;
+} {
   const flushed: Array<Record<string, unknown>> = [];
   let pending: Array<Record<string, unknown>> = [];
 

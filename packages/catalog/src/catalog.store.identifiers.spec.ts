@@ -14,11 +14,11 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  UnsafeIdentifierError,
   assertSafeIdentifier,
   isSafeIdentifier,
   outputAlias,
   physicalColumn,
+  UnsafeIdentifierError,
 } from './catalog.store';
 
 describe('isSafeIdentifier', () => {

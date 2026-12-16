@@ -22,8 +22,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { SavedQueryPanel } from './SavedQueryPanel';
 import { CatalogProvider, type CatalogTransport } from './context';
+import { SavedQueryPanel } from './SavedQueryPanel';
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean;

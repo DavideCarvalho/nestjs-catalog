@@ -51,10 +51,10 @@
  */
 
 import {
-  type WorkflowAggregate,
-  type WorkflowAggregateNode,
   aggregateRefusals,
   unreachableAggregateFunction,
+  type WorkflowAggregate,
+  type WorkflowAggregateNode,
   workflowAggregateJoinMaxLength,
   workflowAggregateMaxGroups,
   workflowAggregateSeparator,

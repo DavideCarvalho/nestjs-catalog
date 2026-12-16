@@ -34,8 +34,8 @@ export {
 // row-count bound" is a judgement a host might want to make outside a canvas.
 export {
   PublishControls,
-  refusedForShrink,
   RunControls,
+  refusedForShrink,
   SchedulePanel,
   ShrinkRefusalNote,
   WorkflowStatusBadge,

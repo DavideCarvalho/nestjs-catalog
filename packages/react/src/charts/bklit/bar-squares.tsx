@@ -297,7 +297,7 @@ const BarSquaresInner = memo(function BarSquaresInner({
 
   const seriesIndex = useMemo(() => {
     const idx = lines.findIndex((l) => l.dataKey === dataKey);
-    return idx >= 0 ? idx : 0;
+    return Math.max(idx, 0);
   }, [lines, dataKey]);
 
   const seriesConfig = lines[seriesIndex];
@@ -557,7 +557,7 @@ function TrackColumn({
     staggerDelay,
     layout.count,
   );
-  const animatedHeight = trackHeight > 0 ? trackHeight : 0;
+  const animatedHeight = Math.max(trackHeight, 0);
 
   if (animate) {
     return (

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  additionalAuthenticatedData,
   CONTEXT_KEY_FIELD,
   CONTEXT_KEY_KIND,
-  additionalAuthenticatedData,
   encryptionContextFor,
 } from './encryption-context';
 

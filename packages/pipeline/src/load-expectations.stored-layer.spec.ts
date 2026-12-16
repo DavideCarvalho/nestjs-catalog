@@ -13,10 +13,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { ConnectorRunSteps } from './connector-run.steps';
 import {
   CARRIED_FROM_LABEL,
-  LoadExpectationError,
   expectationFor,
   hostLockedFields,
   hostOwnedFields,
+  LoadExpectationError,
   mergeLoadExpectation,
   refuseInvalidLoadExpectation,
   resolveLoadExpectation,

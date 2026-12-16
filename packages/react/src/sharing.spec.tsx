@@ -27,9 +27,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { CatalogProvider, type CatalogTransport } from './context';
 import { DashboardBoard } from './DashboardBoard';
 import { SavedQueryPanel } from './SavedQueryPanel';
-import { CatalogProvider, type CatalogTransport } from './context';
 import { shareActionLabel, shareStatement } from './sharing';
 
 declare global {

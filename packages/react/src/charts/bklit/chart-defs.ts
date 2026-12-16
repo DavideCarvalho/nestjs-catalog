@@ -7,7 +7,7 @@
  * `cn`, which is the same function. Nothing else is modified, so re-syncing
  * with upstream stays a diff rather than a merge.
  */
-import { Children, type ReactElement, type ReactNode, isValidElement } from 'react';
+import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 
 export function getChartChildComponentName(child: ReactElement): string {
   const childType = child.type as { displayName?: string; name?: string };

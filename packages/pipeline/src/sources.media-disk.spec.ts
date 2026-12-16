@@ -8,9 +8,9 @@ import {
   storageMisboundDetail,
 } from './media-storage';
 import {
-  type StorageManagerLike,
   fetchS3,
   isStorageManager,
+  type StorageManagerLike,
   toBufferedFetchResult,
 } from './sources';
 

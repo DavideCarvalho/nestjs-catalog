@@ -10,7 +10,7 @@ import {
   planPromotion,
 } from '@dudousxd/nestjs-catalog';
 import { describe, expect, it } from 'vitest';
-import { type PromotionTarget, applyPromotion, promotionAuditEvent } from './environment.promotion';
+import { applyPromotion, type PromotionTarget, promotionAuditEvent } from './environment.promotion';
 
 /**
  * That promoting into an environment leaves a record in that environment.

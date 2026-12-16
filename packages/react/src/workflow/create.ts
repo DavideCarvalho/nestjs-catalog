@@ -1,14 +1,14 @@
 import { defaultLabel } from './graph.js';
 import {
+  newLocalId,
+  nodeName,
+  unreachableNodeKind,
   WORKFLOW_BRANCH_LABELS,
   WORKFLOW_NODE_KINDS,
   type WorkflowBranchLabel,
   type WorkflowEdge,
   type WorkflowNode,
   type WorkflowNodeKind,
-  newLocalId,
-  nodeName,
-  unreachableNodeKind,
 } from './model.js';
 import { placeBetween } from './place.js';
 import { canConnect, edgeId } from './validate.js';

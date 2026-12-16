@@ -1,6 +1,4 @@
 import {
-  type RowData,
-  type TableOptions,
   coreCellsFeature,
   coreColumnsFeature,
   coreHeadersFeature,
@@ -9,6 +7,8 @@ import {
   coreTablesFeature,
   createCoreRowModel,
   flexRender,
+  type RowData,
+  type TableOptions,
   useTable,
 } from '@tanstack/react-table';
 import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';

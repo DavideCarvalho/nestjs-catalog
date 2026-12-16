@@ -1,5 +1,4 @@
 import type { ClickHouseClient } from '@clickhouse/client';
-import { CATALOG_FILTER_OPERATORS, CatalogRegistry, emitCatalog } from '@dudousxd/nestjs-catalog';
 import type {
   CarryForwardResult,
   CatalogFilteringReadStore,
@@ -17,20 +16,21 @@ import type {
   ScalarType,
   SnapshotRef,
 } from '@dudousxd/nestjs-catalog';
+import { CATALOG_FILTER_OPERATORS, CatalogRegistry, emitCatalog } from '@dudousxd/nestjs-catalog';
 import { BadRequestException, Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { clickHouseType, coerce, fromClickHouseType, normalise } from './column-types';
 import { CATALOG_CLICKHOUSE_CLIENT, CATALOG_CLICKHOUSE_QUERY_CLIENT } from './context';
 import {
   BATCH_COLUMN,
   CARRY_FORWARD_BATCH,
+  ident,
   LOADED_AT_COLUMN,
+  outputAlias,
   PRINCIPAL_COLUMN,
+  physicalColumn,
   RESERVED_COLUMNS,
   ROW_COLUMN,
   SNAPSHOT_COLUMN,
-  ident,
-  outputAlias,
-  physicalColumn,
   stageFor,
   tableFor,
   viewFor,
@@ -39,7 +39,6 @@ import { CATALOG_CLICKHOUSE_OPTIONS, type CatalogClickHouseStoreOptions } from '
 import { refreshView, relationsFor, runReadOnlyQuery } from './query';
 import {
   CATALOG_SNAPSHOT_LIST_LIMIT,
-  type SnapshotRecord,
   droppedMessage,
   findPreviousCommitted,
   findSnapshot,
@@ -47,6 +46,7 @@ import {
   listSnapshotsWithRows,
   putSnapshot,
   readCurrent,
+  type SnapshotRecord,
   toRef,
   writeCurrent,
 } from './snapshots';

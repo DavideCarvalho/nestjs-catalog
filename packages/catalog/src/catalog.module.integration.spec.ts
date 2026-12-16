@@ -116,11 +116,7 @@ class StubStore implements CatalogReadStore {
  * default writes a JSON file under `process.cwd()`, and a test suite has no
  * business leaving one behind.
  */
-function catalogHost(options: {
-  path?: string;
-  controller?: boolean;
-  guards?: Type<unknown>[];
-}) {
+function catalogHost(options: { path?: string; controller?: boolean; guards?: Type<unknown>[] }) {
   return CatalogModule.forRoot({
     ...(options.path !== undefined ? { path: options.path } : {}),
     ...(options.controller !== undefined ? { controller: options.controller } : {}),

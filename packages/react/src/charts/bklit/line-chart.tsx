@@ -12,11 +12,11 @@
 import { ParentSize } from '@visx/responsive';
 import type { Transition } from 'motion/react';
 import {
-  type CSSProperties,
   Children,
+  type CSSProperties,
+  isValidElement,
   type ReactElement,
   type ReactNode,
-  isValidElement,
   useCallback,
   useMemo,
   useRef,

@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import {
   type ChartPdfSource,
-  type PdfSourceOptions,
   exportSvgAsPdf,
   getPdfExporter,
+  type PdfSourceOptions,
   subscribeToPdfExporter,
 } from './pdf.js';
 import { findExportableSvg } from './png.js';
 import {
-  type PngExportTarget,
   canRasterise,
+  type PngExportTarget,
   toExportError,
   unwrapExportTarget,
   useHasExportableSvg,

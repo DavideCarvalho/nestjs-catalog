@@ -16,8 +16,8 @@ import { InMemoryCatalogOverlayStore } from './catalog.overlay-store';
 import {
   type CatalogPrincipal,
   type CatalogScope,
-  StaticKeyPrincipalResolver,
   hasScope,
+  StaticKeyPrincipalResolver,
 } from './catalog.principal';
 import type { CatalogQueryRelation, CatalogQueryResult } from './catalog.query';
 import { CatalogRegistry } from './catalog.registry.base';
@@ -37,8 +37,8 @@ import {
   type CatalogWorkspaceStore,
   type Dashboard,
   type DashboardCard,
-  type SaveQueryInput,
   type SavedQuery,
+  type SaveQueryInput,
 } from './catalog.workspace';
 
 /**

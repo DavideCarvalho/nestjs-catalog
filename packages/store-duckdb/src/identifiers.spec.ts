@@ -1,10 +1,10 @@
 import { CATALOG_RESERVED_COLUMNS, UnsafeIdentifierError } from '@dudousxd/nestjs-catalog';
 import { describe, expect, it } from 'vitest';
 import {
-  RESERVED_COLUMNS,
   batchKey,
   currentKey,
   ident,
+  RESERVED_COLUMNS,
   snapshotPrefix,
   snapshotRecordKey,
   typePrefix,

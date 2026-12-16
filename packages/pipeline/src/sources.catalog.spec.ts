@@ -11,7 +11,7 @@ import type {
 } from '@dudousxd/nestjs-catalog';
 import { CONNECTOR_KINDS } from '@dudousxd/nestjs-catalog';
 import { describe, expect, it } from 'vitest';
-import { type CatalogTypeReader, SOURCES, fetchCatalog, toRecordStream } from './sources';
+import { type CatalogTypeReader, fetchCatalog, SOURCES, toRecordStream } from './sources';
 
 /**
  * What a `catalog` source refuses, and what it says while refusing.

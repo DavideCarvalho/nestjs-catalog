@@ -1,4 +1,4 @@
-import { CATALOG_RESERVED_COLUMNS, assertSafeIdentifier } from '@dudousxd/nestjs-catalog';
+import { assertSafeIdentifier, CATALOG_RESERVED_COLUMNS } from '@dudousxd/nestjs-catalog';
 
 /**
  * Every table and column name in this service comes from another application

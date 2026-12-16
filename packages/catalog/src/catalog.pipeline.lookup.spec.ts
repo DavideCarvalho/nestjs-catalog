@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
-  type WorkflowEdge,
-  type WorkflowGraph,
-  type WorkflowLookupNode,
-  type WorkflowNode,
   isWorkflowNode,
   lookupConfigRefusals,
   nodeKindIsReusable,
   validateWorkflow,
+  type WorkflowEdge,
+  type WorkflowGraph,
+  type WorkflowLookupNode,
+  type WorkflowNode,
   workflowGraphHash,
   workflowKnownColumns,
   workflowLookupColumns,

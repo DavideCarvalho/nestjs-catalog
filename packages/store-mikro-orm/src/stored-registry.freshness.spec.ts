@@ -1,19 +1,4 @@
 import type { MikroORM } from '@mikro-orm/core';
-/**
- * That a type says when its data was last committed.
- *
- * Until this existed, a type whose publisher had been deleted six months
- * earlier and a type loaded ten minutes ago produced identical payloads: the
- * definition carried a name, a table and its properties, and nothing about the
- * data. Every screen downstream inherited that blindness, and the failure mode
- * is somebody making a decision on a number from March.
- *
- * The rule most easily got wrong is which snapshot counts. An UNCOMMITTED row
- * is a load in flight or a load that failed — nobody is being served it — so
- * dating a type by one reports freshness that does not exist, which is worse
- * than reporting nothing.
- */
-import type { EntityManager } from '@mikro-orm/sql';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SnapshotRow } from './entities/governance';
 import { ObjectTypeRow } from './entities/model';

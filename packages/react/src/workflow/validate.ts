@@ -1,12 +1,12 @@
 import {
+  validateWorkflow as validateCoreWorkflow,
   type WorkflowEdge,
   type WorkflowIssueCode,
   type WorkflowNode,
-  validateWorkflow as validateCoreWorkflow,
 } from '@dudousxd/nestjs-catalog/client';
 import { nodeName } from './model.js';
 import { WORKFLOW_NAME } from './name.js';
-import { type ShapeKnowledge, checkShapes } from './shape.js';
+import { checkShapes, type ShapeKnowledge } from './shape.js';
 
 /**
  * What is wrong with a graph, checked in the browser while it is being drawn.

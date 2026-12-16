@@ -14,10 +14,10 @@ import { clipRevealTransition } from './animation.js';
 import { defaultScatterColors, useChartHover, useChartStable, useYScale } from './chart-context.js';
 import { useChartLegendHover } from './chart-legend-hover.js';
 import {
+  getSeriesMarkerVisualExtent,
   SeriesPointMarker,
   type SeriesPointMarkerStyle,
   StaticSeriesPointMarker,
-  getSeriesMarkerVisualExtent,
 } from './series-point-marker.js';
 
 export interface SeriesMarkersProps extends SeriesPointMarkerStyle {
@@ -78,7 +78,7 @@ export function SeriesMarkers({
 
   const seriesIndex = useMemo(() => {
     const index = lines.findIndex((line) => line.dataKey === dataKey);
-    return index >= 0 ? index : 0;
+    return Math.max(index, 0);
   }, [lines, dataKey]);
 
   const seriesConfig = lines[seriesIndex];

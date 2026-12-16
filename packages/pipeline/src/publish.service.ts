@@ -7,8 +7,8 @@ import {
   type CatalogPrincipal,
   type CatalogPropertyDef,
   type CatalogWriteStore,
-  type SnapshotRef,
   mayWrite,
+  type SnapshotRef,
   supportsCarryForward,
 } from '@dudousxd/nestjs-catalog';
 import {
@@ -17,7 +17,6 @@ import {
   type PublishedRelation,
   tableFor,
 } from '@dudousxd/nestjs-catalog-store-mikro-orm';
-import type { EntityManager } from '@mikro-orm/mysql';
 import {
   BadRequestException,
   ForbiddenException,

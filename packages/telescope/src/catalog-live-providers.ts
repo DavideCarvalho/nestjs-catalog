@@ -6,11 +6,11 @@ import {
 } from '@dudousxd/nestjs-telescope';
 import {
   CATALOG_ENTRY_TYPE,
+  capError,
+  isRecord,
   LIVE_FAILURES_LIMIT,
   LIVE_SCAN_LIMIT,
   NO_VALUE,
-  capError,
-  isRecord,
   numberField,
   stringField,
 } from './catalog.shared.js';
@@ -23,11 +23,7 @@ import {
  * interface that grows optional members every release.
  */
 interface EntryReader {
-  get(query: {
-    type?: string;
-    tag?: string;
-    limit?: number;
-  }): Promise<{ data: Entry[] }>;
+  get(query: { type?: string; tag?: string; limit?: number }): Promise<{ data: Entry[] }>;
 }
 
 function isEntryReader(value: unknown): value is EntryReader {

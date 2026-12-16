@@ -33,10 +33,10 @@ export type { DashboardSession, DashboardSessionUser } from './auth/session-cook
 export { readSessionFromRequest as readCatalogConsoleSession } from './auth/session-cookie-io.js';
 export { CatalogAuthController } from './catalog-auth.controller.js';
 export {
-  CatalogDashboardModule,
-  catalogDashboardMountPaths,
   type CatalogDashboardAsyncOptions,
+  CatalogDashboardModule,
   type CatalogDashboardOptions,
+  catalogDashboardMountPaths,
 } from './catalog-dashboard.module.js';
 /**
  * `CatalogUiSessionGuard` is stamped on the console shell by the module and needs nothing from a

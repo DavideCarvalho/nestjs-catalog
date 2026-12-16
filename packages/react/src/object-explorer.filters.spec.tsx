@@ -26,8 +26,8 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { ObjectExplorer } from './ObjectExplorer';
 import { CatalogProvider, type CatalogTransport } from './context';
+import { ObjectExplorer } from './ObjectExplorer';
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean;

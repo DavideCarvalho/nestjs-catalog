@@ -15,7 +15,7 @@
  *    `CodeEditor`, past the prop type, and into a pane that renders as plain
  *    text. The source scan is the only thing that sees that.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { TRANSFORM_LANGUAGES } from '@dudousxd/nestjs-catalog/client';
 import { describe, expect, it } from 'vitest';
 import { CATALOG_CODE_LANGUAGES, TRANSFORM_HIGHLIGHTED_AS } from './code-languages';

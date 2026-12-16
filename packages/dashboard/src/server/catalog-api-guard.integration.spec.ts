@@ -80,6 +80,7 @@ async function bootWith(
   // The host pattern: pull the guard out of the container and put it in front of
   // everything. Before `init`, because a global guard registered afterwards is
   // not applied to routes already mapped.
+  // biome-ignore lint/correctness/useHookAtTopLevel: NestJS useGlobalGuards, not a React hook
   if (applyGlobally) app.useGlobalGuards(app.get(CatalogApiSessionGuard));
   await app.init();
   return app;

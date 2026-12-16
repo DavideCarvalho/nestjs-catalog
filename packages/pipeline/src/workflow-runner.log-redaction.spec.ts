@@ -2,8 +2,8 @@ import { subscribe, unsubscribe } from 'node:diagnostics_channel';
 import {
   CATALOG_EVENTS,
   type ConnectorRun,
-  type WorkflowNodeOutcome,
   channelNameFor,
+  type WorkflowNodeOutcome,
 } from '@dudousxd/nestjs-catalog';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WorkflowRunnerService } from './workflow-runner.service';

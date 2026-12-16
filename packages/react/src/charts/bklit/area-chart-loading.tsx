@@ -11,8 +11,8 @@
  */
 import { curveNatural } from '@visx/curve';
 import { useMemo } from 'react';
-import { AreaChart } from './area-chart.js';
 import { Area } from './area.js';
+import { AreaChart } from './area-chart.js';
 import type { Margin } from './chart-context.js';
 import type { LoadingStyle } from './chart-phase.js';
 import {

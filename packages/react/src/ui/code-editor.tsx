@@ -199,7 +199,7 @@ export function CodeEditor({
   className,
   readOnly,
 }: CodeEditorProps) {
-  const editorRef = useRef<Editor<undefined> | null>(null);
+  const editorRef = useRef<Editor<'file'> | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const themeType = useCodeThemeType();
 
@@ -231,7 +231,7 @@ export function CodeEditor({
       focus: () => editorRef.current?.focus(),
       insertAtCursor: (text: string) => {
         const editor = editorRef.current;
-        const selection = editor?.getState().selections?.[0];
+        const selection = editor?.getViewState().selections?.[0];
         if (!editor || !selection) {
           // No caret: nobody has focused the editor yet. Appending is what the
           // old implementation did in the same case, and it is the only place a
@@ -307,7 +307,11 @@ export function CodeEditor({
       className={cn('relative overflow-x-hidden overflow-y-auto outline-none', className)}
       onKeyDownCapture={onWrapperKeyDown}
     >
-      <EditProvider createEditor={(options) => new Editor(options)}>
+      <EditProvider
+        createEditor={(editorType, options, editStateKey) =>
+          new Editor(editorType, options, editStateKey)
+        }
+      >
         <File
           key={revision.current}
           edit={!readOnly}
@@ -318,8 +322,8 @@ export function CodeEditor({
               editorRef.current = instance;
             },
             onChange: (next) => {
-              agreed.current = next.contents;
-              onChange(next.contents);
+              agreed.current = next.file.contents;
+              onChange(next.file.contents);
             },
           }}
           style={{ height: '100%' }}

@@ -3,8 +3,8 @@ import {
   type CatalogSecretEnvelope,
   ENVELOPE_MAGIC,
   NONCE_BYTES,
-  TAG_BYTES,
   packEnvelope,
+  TAG_BYTES,
   unpackEnvelope,
 } from './envelope';
 import { CatalogKmsVaultError } from './errors';

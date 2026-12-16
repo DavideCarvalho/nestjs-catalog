@@ -1,7 +1,7 @@
 import {
-  THEME_CUSTOM_PROPERTIES,
   collectCustomProperties,
   resolveCssVariables,
+  THEME_CUSTOM_PROPERTIES,
 } from './css-variables.js';
 
 /**

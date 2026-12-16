@@ -80,6 +80,8 @@ function announced(overrides: Partial<AnnouncedWorkflow> = {}): AnnouncedWorkflo
     groups: ['billing'],
     origins: [],
     requires: [],
+    onError: [],
+    subscribes: [],
     runtimes: ['python'],
     instances: ['worker-1'],
     disagreements: [],

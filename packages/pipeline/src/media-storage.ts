@@ -1,5 +1,5 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
-import { type StorageManagerLike, isStorageManager } from './sources';
+import { isStorageManager, type StorageManagerLike } from './sources';
 
 /**
  * The `StorageManager` a host mounted, if it mounted one.

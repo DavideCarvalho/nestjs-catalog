@@ -3,6 +3,8 @@ import {
   type CatalogPromotableSet,
   type CatalogPromotionChange,
   type CatalogPromotionPlan,
+  effectiveChanges,
+  isPromotable,
   PROMOTION_WITHHELD_CONNECTOR_FIELDS,
   type PromotableConnector,
   type PromotableKind,
@@ -10,8 +12,6 @@ import {
   type PromotableTransform,
   type PromotableWorkflow,
   type PromotionConnectionRef,
-  effectiveChanges,
-  isPromotable,
   planPromotion,
 } from './catalog.environment';
 

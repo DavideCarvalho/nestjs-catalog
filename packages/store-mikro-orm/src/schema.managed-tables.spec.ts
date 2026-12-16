@@ -3,7 +3,7 @@ import * as governance from './entities/governance';
 import * as model from './entities/model';
 import * as pipeline from './entities/pipeline';
 import * as workspace from './entities/workspace';
-import { MARKER_TABLE, catalogManagedTables } from './schema';
+import { catalogManagedTables, MARKER_TABLE } from './schema';
 
 /**
  * That every table this package owns is on the list of tables it owns.

@@ -16,13 +16,13 @@ import {
 import { describe, expect, it } from 'vitest';
 import {
   BATCH_COLUMN,
+  ident,
   LOADED_AT_COLUMN,
   PRINCIPAL_COLUMN,
   RESERVED_COLUMNS,
   ROW_COLUMN,
   SNAPSHOT_COLUMN,
   UnsafeIdentifierError,
-  ident,
 } from './identifiers';
 
 /** Names a publisher has actually sent, plus the boundary the rule turns on. */

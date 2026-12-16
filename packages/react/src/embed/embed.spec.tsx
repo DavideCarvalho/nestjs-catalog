@@ -25,9 +25,9 @@ import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CatalogProvider, type CatalogTransport } from '../context';
+import { type EmbedActions, resolveEmbedActions } from './actions';
 import { EmbeddedChart } from './EmbeddedChart';
 import { EmbeddedDashboard } from './EmbeddedDashboard';
-import { type EmbedActions, resolveEmbedActions } from './actions';
 import type { EmbeddedChartPayload } from './payload';
 
 declare global {

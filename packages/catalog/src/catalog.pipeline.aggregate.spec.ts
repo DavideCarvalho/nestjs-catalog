@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+  aggregateRefusals,
+  isWorkflowNode,
+  validateWorkflow,
   type WorkflowAggregateNode,
   type WorkflowEdge,
   type WorkflowGraph,
   type WorkflowNode,
-  aggregateRefusals,
-  isWorkflowNode,
-  validateWorkflow,
   workflowAggregateColumns,
   workflowAggregateJoinMaxLength,
   workflowAggregateMaxGroups,

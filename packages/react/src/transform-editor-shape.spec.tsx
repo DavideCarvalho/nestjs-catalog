@@ -10,8 +10,8 @@ import { cleanup, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { installCodeSurfaceDom } from '../../../test/jsdom-code-surface';
-import { TransformEditor } from './TransformEditor';
 import { CatalogProvider, type CatalogTransport } from './context';
+import { TransformEditor } from './TransformEditor';
 
 declare global {
   // React refuses to believe a test is a test without this, and warns on every state update.

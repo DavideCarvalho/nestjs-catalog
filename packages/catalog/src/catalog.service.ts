@@ -17,9 +17,9 @@ import {
 import { CATALOG_OPTIONS, type CatalogModuleOptions } from './catalog.options';
 import type { CatalogPrincipal } from './catalog.principal';
 import {
+  assertReadOnlyShape,
   type CatalogQueryRelation,
   type CatalogQueryResult,
-  assertReadOnlyShape,
   isQueryStore,
   isStreamingQueryStore,
 } from './catalog.query';
@@ -50,10 +50,10 @@ import {
   type EmbeddedChart,
   type EmbeddedChartPlacement,
   type EmbeddedDashboard,
-  type SaveQueryInput,
+  embeddedVisualization,
   type SavedQuery,
   type SavedQuerySummary,
-  embeddedVisualization,
+  type SaveQueryInput,
   supportsSavedQueryBatch,
 } from './catalog.workspace';
 import { offsetPage } from './list-api';

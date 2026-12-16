@@ -25,12 +25,12 @@ import type { CatalogObjectTypeDef } from '@dudousxd/nestjs-catalog';
 // nothing, the entities below all inferred as `object`, and thirty-odd cascading errors sat in a
 // config that nothing ran.
 import {
+  catalogStoreEntities,
+  ensureCatalogSchema,
   MySqlWarehouseStore,
   ObjectTypeRow,
   PropertyRow,
   StoredCatalogRegistry,
-  catalogStoreEntities,
-  ensureCatalogSchema,
   tableFor,
   toPhysicalName,
 } from '@dudousxd/nestjs-catalog-store-mikro-orm';

@@ -13,9 +13,9 @@ import { animate, useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LINE_LOADING_PULSE_EASE } from './line-loading-timing.js';
 import {
-  type SeriesPathPoint,
   computeSeriesPathPoints,
   interpolateSeriesPathPoints,
+  type SeriesPathPoint,
   seriesPathFromPoints,
   seriesPathTransitionSignature,
 } from './series-path-utils.js';

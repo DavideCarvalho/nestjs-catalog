@@ -1,12 +1,29 @@
 export {
+  type CatalogDashboardOptions,
+  catalogDashboard,
+} from './catalog.dashboard.js';
+export {
+  CATALOG_ENTRY_TYPE,
+  capError,
+  DEFAULT_SINCE_HOURS,
+  DEFAULT_TABLE_LIMIT,
+  NO_VALUE,
+} from './catalog.shared.js';
+export {
+  buildCatalogEntry,
+  CatalogWatcher,
+  type CatalogWatcherOptions,
+  catalogRecordedEvents,
+} from './catalog.watcher.js';
+export {
   type CatalogLiveFailureRow,
   catalogLiveEventMixProvider,
   catalogLiveFailuresProvider,
   catalogLiveProviders,
 } from './catalog-live-providers.js';
 export {
-  catalogTelescopeExtension,
   type CatalogTelescopeOptions,
+  catalogTelescopeExtension,
 } from './catalog-telescope.extension.js';
 export {
   type CatalogChangeTableRow,
@@ -22,23 +39,6 @@ export {
   catalogTraceProviders,
   resolveTraceStore,
   summarizeChange,
-  toLoadRow,
   TRACE_HREF,
+  toLoadRow,
 } from './catalog-trace-providers.js';
-export {
-  catalogDashboard,
-  type CatalogDashboardOptions,
-} from './catalog.dashboard.js';
-export {
-  CATALOG_ENTRY_TYPE,
-  capError,
-  DEFAULT_SINCE_HOURS,
-  DEFAULT_TABLE_LIMIT,
-  NO_VALUE,
-} from './catalog.shared.js';
-export {
-  buildCatalogEntry,
-  CatalogWatcher,
-  catalogRecordedEvents,
-  type CatalogWatcherOptions,
-} from './catalog.watcher.js';

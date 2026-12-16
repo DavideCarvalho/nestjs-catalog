@@ -16,8 +16,8 @@ import {
   type CatalogRevision,
   type CatalogWorkspaceStore,
   type Dashboard,
-  type SaveQueryInput,
   type SavedQuery,
+  type SaveQueryInput,
 } from './catalog.workspace';
 
 /**

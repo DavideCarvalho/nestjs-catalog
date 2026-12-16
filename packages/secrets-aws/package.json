@@ -48,11 +48,11 @@
     "@nestjs/common": ">=10"
   },
   "devDependencies": {
-    "@aws-sdk/client-kms": "3.1182.0",
-    "@dudousxd/nestjs-catalog": "workspace:*",
-    "@nestjs/common": "11.2.7",
-    "@types/node": "25.9.12",
-    "typescript": "5.9.3"
+    "@aws-sdk/client-kms": "^3.1190.0",
+    "@dudousxd/nestjs-catalog": "^0.37.0",
+    "@nestjs/common": "^12.7.0",
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2"
   },
   "engines": {
     "node": ">=24"

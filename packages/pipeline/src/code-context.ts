@@ -74,15 +74,15 @@
  */
 
 import {
-  CODE_CONTEXT_CONTRACT,
   type CatalogCodeContext,
+  CODE_CONTEXT_CONTRACT,
   type WorkflowStageRef,
 } from '@dudousxd/nestjs-catalog';
 import { Logger } from '@nestjs/common';
 import {
   ALLOW_EVERY_SECRET_ENV,
-  SECRET_ENV_ALLOW_VAR,
   admitsSecretEnv,
+  SECRET_ENV_ALLOW_VAR,
   secretEnvAllowlist,
 } from './secret-env-allowlist';
 

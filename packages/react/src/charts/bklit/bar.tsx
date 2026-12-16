@@ -220,7 +220,7 @@ const BarInner = memo(function BarInner({
 
   const seriesIndex = useMemo(() => {
     const idx = lines.findIndex((l) => l.dataKey === dataKey);
-    return idx >= 0 ? idx : 0;
+    return Math.max(idx, 0);
   }, [lines, dataKey]);
 
   const seriesConfig = lines[seriesIndex];

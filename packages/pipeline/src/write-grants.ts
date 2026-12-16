@@ -1,4 +1,4 @@
-import { type CatalogPrincipal, type WorkflowNode, mayWrite } from '@dudousxd/nestjs-catalog';
+import { type CatalogPrincipal, mayWrite, type WorkflowNode } from '@dudousxd/nestjs-catalog';
 import { ForbiddenException } from '@nestjs/common';
 
 /**
@@ -91,9 +91,7 @@ export function assertMayWriteTypes(
  * the host removed the guard from a route that declares `@RequireScopes`, which
  * is a deployment fault and not something a caller did.
  */
-export function requirePrincipal(request: {
-  principal?: CatalogPrincipal;
-}): CatalogPrincipal {
+export function requirePrincipal(request: { principal?: CatalogPrincipal }): CatalogPrincipal {
   if (!request.principal) {
     throw new Error('CatalogPrincipalGuard did not run on a route that requires it.');
   }

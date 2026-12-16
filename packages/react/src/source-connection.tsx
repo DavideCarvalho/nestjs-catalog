@@ -8,12 +8,12 @@ import {
   ConnectionCheckResult,
   type ConnectionDraft,
   ConnectionKindFields,
-  type UpdateDraft,
   connectableSpec,
   connectionConfigFor,
   connectionDraftFrom,
   connectionIsIncomplete,
   redactedCredentialIn,
+  type UpdateDraft,
 } from './connection-form.js';
 import { type ConnectionInput, catalogQueryKeys, useCatalogClient } from './context.js';
 import { Button } from './ui/button.js';

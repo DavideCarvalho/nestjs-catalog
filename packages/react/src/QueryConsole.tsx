@@ -6,10 +6,10 @@ import type {
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { AlertTriangle, History, Layers, Link2Off, Play, Sparkles, TableIcon } from 'lucide-react';
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { paramFromLocation } from './ObjectExplorer.js';
-import { SavedQueryPanel, savedQueryKeys } from './SavedQueryPanel.js';
 import { cn } from './cn.js';
 import { useCatalogClient } from './context.js';
+import { paramFromLocation } from './ObjectExplorer.js';
+import { SavedQueryPanel, savedQueryKeys } from './SavedQueryPanel.js';
 import { CodeEditor, type CodeEditorHandle } from './ui/code-editor.js';
 import { DataTable, renderUnknown } from './ui/data-table.js';
 import { Tooltip, TooltipProvider } from './ui/tooltip.js';

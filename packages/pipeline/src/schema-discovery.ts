@@ -3,15 +3,15 @@ import {
   type CatalogConnector,
   type CatalogObjectTypeDef,
   type ConnectorKind,
-  type ScalarType,
   isReservedColumn,
+  type ScalarType,
 } from '@dudousxd/nestjs-catalog';
 import {
   type CatalogTypeReader,
+  describeSql,
   SOURCES,
   type SqlDescription,
   type StorageManagerLike,
-  describeSql,
   toBufferedFetchResult,
 } from './sources';
 

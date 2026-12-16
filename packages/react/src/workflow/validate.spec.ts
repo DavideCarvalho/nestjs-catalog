@@ -14,12 +14,12 @@
 import type { WorkflowEdge, WorkflowNode } from '@dudousxd/nestjs-catalog/client';
 import { describe, expect, it } from 'vitest';
 import {
-  type WorkflowProblem,
   canConnect,
   edgeId,
   hasBlockingProblem,
   problemsByNode,
   validateWorkflow,
+  type WorkflowProblem,
   wouldCycle,
 } from './validate';
 

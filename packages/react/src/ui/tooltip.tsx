@@ -1,5 +1,5 @@
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
-import { type ReactNode, isValidElement } from 'react';
+import { isValidElement, type ReactNode } from 'react';
 import { cn } from '../cn.js';
 
 /**
