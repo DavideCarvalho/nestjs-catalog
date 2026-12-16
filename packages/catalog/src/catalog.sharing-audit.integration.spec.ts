@@ -24,8 +24,8 @@ import {
   type CatalogWorkspaceStore,
   type Dashboard,
   type DashboardCard,
-  type SaveQueryInput,
   type SavedQuery,
+  type SaveQueryInput,
 } from './catalog.workspace';
 
 /**

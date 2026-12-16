@@ -18,8 +18,8 @@ import { DASHBOARD_AUTH, type ResolvedDashboardAuth } from './auth/dashboard-aut
 import { renderLoginPage } from './auth/login-page.js';
 import { sanitizeReturnTo } from './auth/request.js';
 import { redirectRaw } from './auth/response.js';
-import { clearSessionCookie, issueSessionCookie } from './auth/session-cookie-io.js';
 import type { DashboardSessionUser } from './auth/session-cookie.js';
+import { clearSessionCookie, issueSessionCookie } from './auth/session-cookie-io.js';
 import { DASHBOARD_BASE_PATH } from './catalog-ui.controller.js';
 
 interface LoginBody {

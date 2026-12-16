@@ -7,9 +7,9 @@ import type {
 } from '@dudousxd/nestjs-catalog';
 import { planPromotion } from '@dudousxd/nestjs-catalog';
 import { describe, expect, it, vi } from 'vitest';
-import { ObjectTypeRow, type StoredRelation, relationsOf } from './entities/model';
+import { ObjectTypeRow, relationsOf, type StoredRelation } from './entities/model';
 import type { CatalogEnvironmentBundle } from './environment.bundle';
-import { type PromotionTarget, applyPromotion, readPromotable } from './environment.promotion';
+import { applyPromotion, type PromotionTarget, readPromotable } from './environment.promotion';
 
 /**
  * That a type promoted between environments arrives with its links.

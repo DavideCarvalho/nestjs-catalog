@@ -10,7 +10,7 @@ import type {
 } from '@dudousxd/nestjs-catalog';
 import { CATALOG_PROVENANCE_COLUMNS } from '@dudousxd/nestjs-catalog';
 import { importOptional } from './optional-modules';
-import { type RandomAccessBytes, parquetRecordsFrom } from './source-parquet';
+import { parquetRecordsFrom, type RandomAccessBytes } from './source-parquet';
 
 /**
  * Copying a snapshot out of the database, as parquet, without holding it.

@@ -5,7 +5,7 @@ import type { AnnouncedWorkflow } from '@dudousxd/nestjs-durable-core';
 import { BadRequestException, Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { CATALOG_PIPELINE_DURABILITY_DETAIL } from './seams';
 import { CATALOG_WORKFLOW_RUN, type CatalogWorkflowRunInput } from './workflow-run.workflow';
-import { WorkflowRunnerService, newSnapshotId } from './workflow-runner.service';
+import { newSnapshotId, WorkflowRunnerService } from './workflow-runner.service';
 
 /**
  * How long a synchronous run request waits for a durable run to finish before
@@ -83,7 +83,11 @@ function toCallableWorkflowRef(announced: AnnouncedWorkflow): CallableWorkflowRe
   if (announced.version !== undefined) ref.version = announced.version;
   if (announced.groups.length === 1) ref.group = announced.groups[0];
   if (announced.origins.length === 1) ref.description = `declared by ${announced.origins[0]}`;
-  if (disagreements.length > 0) ref.disagreements = disagreements;
+  if (disagreements.length > 0) {
+    // Durable core gained an `onError` disagreement axis; it is carried through
+    // as-is even when the installed catalog's published type predates it.
+    ref.disagreements = disagreements as CallableWorkflowRef['disagreements'];
+  }
   return ref;
 }
 

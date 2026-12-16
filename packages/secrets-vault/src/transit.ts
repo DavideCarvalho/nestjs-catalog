@@ -1,7 +1,7 @@
 import type { SecretContext } from '@dudousxd/nestjs-catalog';
 import type { VaultSession } from './auth';
 import { VaultTransitError } from './errors';
-import { type VaultHttp, isRecord } from './http';
+import { isRecord, type VaultHttp } from './http';
 
 /**
  * Transit's wire shapes, and the two places they do not match what

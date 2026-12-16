@@ -77,7 +77,7 @@
  * reader downstream believes it.
  */
 
-import { RELATION_KINDS, isRelationKind } from '@dudousxd/nestjs-catalog';
+import { isRelationKind, RELATION_KINDS } from '@dudousxd/nestjs-catalog';
 import type { PublishedRelation } from '@dudousxd/nestjs-catalog-store-mikro-orm';
 
 /** How the four kinds are spelled, for a message that has to list them. */

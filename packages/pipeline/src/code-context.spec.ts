@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { allowlistedCodeEnv, codeContext, namedEnvironment } from './code-context';
-import { SECRET_ENV_ALLOW_VAR, installSecretEnvAllowlist } from './secret-env-allowlist';
+import { installSecretEnvAllowlist, SECRET_ENV_ALLOW_VAR } from './secret-env-allowlist';
 
 /**
  * The process is under test here as much as the functions are, so it is put

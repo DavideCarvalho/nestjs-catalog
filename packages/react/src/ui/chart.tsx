@@ -80,13 +80,7 @@ export function ChartContainer({
   );
 }
 
-export const ChartStyle = ({
-  id,
-  config,
-}: {
-  id: string;
-  config: ChartConfig;
-}) => {
+export const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
   const colorConfig = Object.entries(config).filter(([, item]) => item.theme || item.color);
   if (!colorConfig.length) return null;
 
@@ -116,7 +110,7 @@ ${colorConfig
 
 export const ChartTooltip = RechartsPrimitive.Tooltip;
 
-type TooltipProps = React.ComponentProps<typeof RechartsPrimitive.Tooltip>;
+type TooltipProps = RechartsPrimitive.TooltipContentProps;
 type TooltipPayloadItem = NonNullable<TooltipProps['payload']>[number];
 
 /** The swatch to the left of a tooltip row — a dot, a bar, or a dashed rule. */
@@ -267,7 +261,7 @@ export function ChartTooltipContent({
   color,
   nameKey,
   labelKey,
-}: React.ComponentProps<typeof RechartsPrimitive.Tooltip> &
+}: Partial<RechartsPrimitive.TooltipContentProps> &
   React.ComponentProps<'div'> & {
     hideLabel?: boolean;
     hideIndicator?: boolean;
@@ -312,7 +306,11 @@ export function ChartTooltipContent({
       <div className="grid gap-1.5">
         {payload.map((item, index) => (
           <ChartTooltipRow
-            key={item.dataKey ?? index}
+            key={
+              typeof item.dataKey === 'string' || typeof item.dataKey === 'number'
+                ? item.dataKey
+                : index
+            }
             item={item}
             index={index}
             config={config}
@@ -339,7 +337,7 @@ export function ChartLegendContent({
   verticalAlign = 'bottom',
   nameKey,
 }: React.ComponentProps<'div'> &
-  Pick<RechartsPrimitive.LegendProps, 'payload' | 'verticalAlign'> & {
+  Pick<RechartsPrimitive.DefaultLegendContentProps, 'payload' | 'verticalAlign'> & {
     hideIcon?: boolean;
     nameKey?: string;
   }) {

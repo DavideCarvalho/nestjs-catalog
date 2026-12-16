@@ -7,7 +7,7 @@
  * `cn`, which is the same function. Nothing else is modified, so re-syncing
  * with upstream stays a diff rather than a merge.
  */
-import { Children, type ReactElement, type ReactNode, isValidElement } from 'react';
+import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { normalizeYAxisId } from './y-axis-scales.js';
 
 export interface ReferenceAreaConfig {

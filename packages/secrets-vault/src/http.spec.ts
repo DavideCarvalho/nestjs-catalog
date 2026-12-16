@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { stubReplying } from '../test/fake-vault';
 import { staticToken } from './auth';
-import { VaultTransitError, classifyStatus } from './errors';
+import { classifyStatus, VaultTransitError } from './errors';
 import { type VaultFetch, VaultHttp } from './http';
 import { resolveOptions } from './options';
 

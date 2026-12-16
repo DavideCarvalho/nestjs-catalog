@@ -156,7 +156,7 @@ export function RichTextView({ value, className }: { value: string; className?: 
       content: value,
       editable: false,
       immediatelyRender: false,
-      editorProps: { attributes: { class: cn(PROSE, className) } },
+      editorProps: { attributes: { class: cn(PROSE, className), role: 'presentation' } },
     },
     [value],
   );
@@ -208,6 +208,7 @@ function RichTextEditor({
   const markdown = () => editor.storage.markdown.getMarkdown();
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: wrapper handles Escape/Ctrl+Enter for the editor
     <div
       onKeyDown={(event) => {
         // Escape abandons, Cmd/Ctrl+Enter commits. Plain Enter is a paragraph

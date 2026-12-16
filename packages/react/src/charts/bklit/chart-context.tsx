@@ -17,11 +17,11 @@ type ScaleBand<Domain extends { toString(): string }> = ReturnType<typeof scaleB
 
 import type { Transition } from 'motion/react';
 import {
+  createContext,
   type Dispatch,
   type ReactNode,
   type RefObject,
   type SetStateAction,
-  createContext,
   useContext,
   useMemo,
 } from 'react';

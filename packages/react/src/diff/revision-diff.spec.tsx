@@ -59,9 +59,9 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { installCodeSurfaceDom } from '../../../../test/jsdom-code-surface';
+import { CatalogProvider, type CatalogTransport } from '../context';
 import { QueryConsole } from '../QueryConsole';
 import { TransformEditor } from '../TransformEditor';
-import { CatalogProvider, type CatalogTransport } from '../context';
 import { codeEditorRoot } from '../ui/code-editor';
 import { RunsAsPanel } from '../workflow/runs';
 import { DiffBody, RevisionHistory } from './RevisionDiff';

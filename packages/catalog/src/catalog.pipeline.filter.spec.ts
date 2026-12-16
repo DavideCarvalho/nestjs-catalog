@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isWorkflowFilterPredicate,
+  isWorkflowNode,
+  validateWorkflow,
   WORKFLOW_FILTER_MAX_DEPTH,
   WORKFLOW_FILTER_MAX_VALUES,
   type WorkflowFilterNode,
@@ -10,9 +13,6 @@ import {
   type WorkflowSinkNode,
   type WorkflowSourceNode,
   type WorkflowTransformNode,
-  isWorkflowFilterPredicate,
-  isWorkflowNode,
-  validateWorkflow,
   workflowFilterMatches,
   workflowGraphHash,
   workflowNarrowedTypes,

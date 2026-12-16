@@ -43,7 +43,7 @@ function entityManager(rows: LoadExpectationRow[]): {
 
   const fake = {
     fork: () => fake,
-    find: (entity: unknown, where: unknown, options: Record<string, unknown>) => {
+    find: (entity: unknown, _where: unknown, options: Record<string, unknown>) => {
       if (entity !== LoadExpectationRow) throw new Error('These tests exercise no other entity.');
       finds.push(options);
       return Promise.resolve([...stored]);

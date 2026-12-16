@@ -4,6 +4,7 @@ import {
   CatalogManager,
   CatalogProvider,
   CatalogSearch,
+  cn,
   DashboardBoard,
   FlowView,
   GovernanceTimeline,
@@ -13,7 +14,6 @@ import {
   Select,
   Tabs,
   TabsPanel,
-  cn,
 } from '@dudousxd/nestjs-catalog-react';
 import { WorkflowCanvas } from '@dudousxd/nestjs-catalog-react/workflow';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -30,9 +30,9 @@ import {
   Workflow,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { type ConsoleScreen, readConsoleConfig } from './console-config';
 import { IDENTITY_QUERY_KEY, KeyGate } from './KeyGate';
 import { TabStrip } from './TabStrip';
-import { type ConsoleScreen, readConsoleConfig } from './console-config';
 
 /**
  * What the host chose to show, read once like `HOST_AUTHENTICATES` below and for
@@ -76,6 +76,7 @@ function IdentityGate({ children }: { children: React.ReactNode }) {
   if (HOST_AUTHENTICATES || !CONFIG.identity) return <>{children}</>;
   return <KeyGate>{children}</KeyGate>;
 }
+
 import { api, getEnvironment, listEnvironments, setEnvironment, transport } from './transport';
 
 type Tab =

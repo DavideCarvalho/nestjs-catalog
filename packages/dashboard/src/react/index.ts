@@ -7,7 +7,8 @@
 //
 // `openCatalogConsoleMutationOptions` wires the same call into TanStack Query without this package
 // depending on TanStack.
-export * from './use-open-console.js';
-export * from './open-console-button.js';
+
 // Re-exported so a React consumer needs one import path, not two.
 export * from '../client/console-session.js';
+export * from './open-console-button.js';
+export * from './use-open-console.js';

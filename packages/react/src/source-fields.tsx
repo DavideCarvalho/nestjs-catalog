@@ -3,15 +3,15 @@ import {
   CATALOG_SOURCE_SNAPSHOT_KEY,
   CATALOG_SOURCE_TYPE_KEY,
   CONNECTOR_KINDS,
-  SOURCE_FORMATS,
   catalogSnapshotRefusal,
+  SOURCE_FORMATS,
 } from '@dudousxd/nestjs-catalog/client';
 import { cn } from './cn.js';
 import { CONNECTION_KINDS, type ConnectableKind } from './connection-form.js';
 import { FieldGroup, TextAreaField, TextField } from './ui/field.js';
 import { SelectField } from './ui/select.js';
 import { Switch } from './ui/switch.js';
-import { type StorageAvailability, describeStorage } from './workflow/model.js';
+import { describeStorage, type StorageAvailability } from './workflow/model.js';
 
 /**
  * Describing where records are read from, in one place.

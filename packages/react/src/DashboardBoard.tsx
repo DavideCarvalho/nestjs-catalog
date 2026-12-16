@@ -1,16 +1,16 @@
 import {
+  closestCenter,
   DndContext,
   type DragEndEvent,
   KeyboardSensor,
   PointerSensor,
-  closestCenter,
   useSensor,
   useSensors,
 } from '@dnd-kit/core';
 import {
-  SortableContext,
   arrayMove,
   rectSortingStrategy,
+  SortableContext,
   sortableKeyboardCoordinates,
   useSortable,
 } from '@dnd-kit/sortable';
@@ -32,13 +32,13 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { paramFromLocation } from './ObjectExplorer.js';
 import { ChartBody } from './charts/body.js';
 import { CHART_GRID, chartSpan } from './charts/grid.js';
 import { registeredChartLibraries, visualizationFor } from './charts/registry.js';
 import { ChartFailed, ChartSkeleton } from './charts/skeleton.js';
 import { cn } from './cn.js';
 import { useCatalogClient } from './context.js';
+import { paramFromLocation } from './ObjectExplorer.js';
 import { ShareControl } from './sharing.js';
 import { Select } from './ui/select.js';
 import { Tooltip, TooltipProvider } from './ui/tooltip.js';

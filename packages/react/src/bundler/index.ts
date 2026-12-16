@@ -16,10 +16,11 @@
  * do not guess extensions. Without these this subpath throws ERR_MODULE_NOT_FOUND
  * inside the config file, before a single line of the build runs.
  */
-export { shikiSubset, type ShikiSubsetPlugin } from './shiki-subset.js';
+
 export {
   CATALOG_CODE_LANGUAGES,
   CATALOG_CODE_THEMES,
   type CatalogCodeLanguage,
   type CatalogCodeTheme,
 } from '../ui/code-languages.js';
+export { type ShikiSubsetPlugin, shikiSubset } from './shiki-subset.js';

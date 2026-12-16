@@ -1,8 +1,8 @@
 import type { INestApplication } from '@nestjs/common';
 import { Injectable, Module } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import request from 'supertest';
 import type { Response } from 'supertest';
+import request from 'supertest';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { DashboardAuthOptions } from './auth/dashboard-auth-config.js';
 import type { DashboardSessionUser } from './auth/session-cookie.js';

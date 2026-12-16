@@ -37,7 +37,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
-const HEADERS = ['Mgmt Cd', 'VEH Type Name', 'Asset NSN', 'Reg Number', 'VEH Cat'];
+const _HEADERS = ['Mgmt Cd', 'VEH Type Name', 'Asset NSN', 'Reg Number', 'VEH Cat'];
 const GENERATED_ROWS = 103_087;
 
 function readRecords() {

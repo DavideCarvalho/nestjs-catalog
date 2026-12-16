@@ -207,6 +207,7 @@ describe('when an export fails', () => {
     register({ export: async () => {} });
     let outcome: unknown = 'not run';
 
+    // biome-ignore lint/correctness/noComponentHookFactories: test-local component captures the outcome variable
     function ReturnHarness() {
       const ref = useRef<HTMLDivElement | null>(null);
       const { exportPdf } = usePdfExport(ref);

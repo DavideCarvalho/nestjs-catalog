@@ -1,4 +1,4 @@
-import { CATALOG_RESERVED_COLUMNS, assertSafeIdentifier } from '@dudousxd/nestjs-catalog';
+import { assertSafeIdentifier, CATALOG_RESERVED_COLUMNS } from '@dudousxd/nestjs-catalog';
 
 /**
  * Every table and column name in this service comes from another application
@@ -22,8 +22,6 @@ import { CATALOG_RESERVED_COLUMNS, assertSafeIdentifier } from '@dudousxd/nestjs
  * `instanceof` against a per-adapter copy is a check that quietly stops
  * matching the moment somebody mounts a different store.
  */
-export { UnsafeIdentifierError } from '@dudousxd/nestjs-catalog';
-
 /**
  * The cleaning, and the name a read exposes, re-exported rather than declared.
  *
@@ -35,7 +33,7 @@ export { UnsafeIdentifierError } from '@dudousxd/nestjs-catalog';
  * asking about the cleaning this adapter will actually perform, and a copy is a
  * copy that can stop matching.
  */
-export { outputAlias, physicalColumn } from '@dudousxd/nestjs-catalog';
+export { outputAlias, physicalColumn, UnsafeIdentifierError } from '@dudousxd/nestjs-catalog';
 
 /**
  * Quote a value already known to be safe. Throws rather than sanitising.

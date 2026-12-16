@@ -1,10 +1,10 @@
 import { kindsBetween, newKindsFrom } from './create.js';
 import {
+  nodeName,
   type WorkflowBranchLabel,
   type WorkflowEdge,
   type WorkflowNode,
   type WorkflowNodeKind,
-  nodeName,
 } from './model.js';
 import { WORKFLOW_NAME } from './name.js';
 import { canConnect, edgeId } from './validate.js';
@@ -69,16 +69,7 @@ export type CanvasMenuTarget =
  * stays an implementation detail of whichever surface draws it.
  */
 export type CanvasMenuIcon =
-  | 'open'
-  | 'code'
-  | 'arrow'
-  | 'plus'
-  | 'insert'
-  | 'branch'
-  | 'unplug'
-  | 'trash'
-  | 'tidy'
-  | 'fit';
+  'open' | 'code' | 'arrow' | 'plus' | 'insert' | 'branch' | 'unplug' | 'trash' | 'tidy' | 'fit';
 
 export interface CanvasMenuItem {
   key: string;

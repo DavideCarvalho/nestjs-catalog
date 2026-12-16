@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CODE_CONTEXT_CONTRACT, type CatalogCodeContext } from './catalog.pipeline';
+import { type CatalogCodeContext, CODE_CONTEXT_CONTRACT } from './catalog.pipeline';
 import { SubprocessTransformRunner } from './transform-runner';
 
 /**

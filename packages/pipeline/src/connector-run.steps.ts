@@ -180,7 +180,7 @@ export class ConnectorRunSteps {
   private async preflightDeletes(connectorId: string): Promise<string | undefined> {
     if (!this.pipeline) return undefined;
     const connector = await this.pipeline.getConnector(connectorId);
-    if (!connector || connector.mode !== 'incremental') return undefined;
+    if (connector?.mode !== 'incremental') return undefined;
     // Through the resolver, not the host object alone. An operator who declared
     // a strategy through the API and then watched the nightly run refuse anyway
     // would have every reason to think the feature does not work — and would be

@@ -4,8 +4,8 @@ import { join } from 'node:path';
 import type { SnapshotRef } from '@dudousxd/nestjs-catalog';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { snapshotRecordKey } from './identifiers';
-import { type ObjectStore, localObjectStore } from './object-store';
-import { type SnapshotCatalog, objectSnapshotCatalog } from './snapshots';
+import { localObjectStore, type ObjectStore } from './object-store';
+import { objectSnapshotCatalog, type SnapshotCatalog } from './snapshots';
 
 let root: string;
 let objects: ObjectStore;

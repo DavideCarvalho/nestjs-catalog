@@ -11,9 +11,9 @@ import { describe, expect, it } from 'vitest';
  */
 import { auditFilterParams } from './context';
 import {
+  accessRoutes,
   DEFAULT_ACCESS_BASE_PATH,
   DEFAULT_PIPELINE_BASE_PATH,
-  accessRoutes,
   embedRoutes,
   pipelineRoutes,
 } from './routes';

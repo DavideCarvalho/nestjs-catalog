@@ -9,7 +9,7 @@
  * now sits in `LICENSE`, and bklit's text sits in `THIRD_PARTY_NOTICES.md`, a name no collector
  * reads as the package licence.
  */
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';

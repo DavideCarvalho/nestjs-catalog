@@ -20,14 +20,16 @@ export {
   THEME_CUSTOM_PROPERTIES,
 } from './css-variables.js';
 export {
-  type ExportBackground,
-  resolveAncestorBackground,
-  resolveSvgSize,
-  type SerializedSvg,
-  type SerializeSvgOptions,
-  serializeSvg,
-  svgToDataUri,
-} from './serialize.js';
+  buildChartPdfSource,
+  type ChartPdfExporter,
+  type ChartPdfSource,
+  exportSvgAsPdf,
+  getPdfExporter,
+  type PdfSourceOptions,
+  registerPdfExporter,
+  type SvgRasteriser,
+  subscribeToPdfExporter,
+} from './pdf.js';
 export {
   defaultPngFilename,
   downloadSvgAsPng,
@@ -39,26 +41,24 @@ export {
   triggerDownload,
 } from './png.js';
 export {
+  type ExportBackground,
+  resolveAncestorBackground,
+  resolveSvgSize,
+  type SerializedSvg,
+  type SerializeSvgOptions,
+  serializeSvg,
+  svgToDataUri,
+} from './serialize.js';
+export {
+  type PdfExport,
+  type UsePdfExportOptions,
+  usePdfExport,
+} from './use-pdf-export.js';
+export {
   canRasterise,
   type PngExport,
   type PngExportTarget,
+  type UsePngExportOptions,
   useHasExportableSvg,
   usePngExport,
-  type UsePngExportOptions,
 } from './use-png-export.js';
-export {
-  buildChartPdfSource,
-  type ChartPdfExporter,
-  type ChartPdfSource,
-  exportSvgAsPdf,
-  getPdfExporter,
-  type PdfSourceOptions,
-  registerPdfExporter,
-  subscribeToPdfExporter,
-  type SvgRasteriser,
-} from './pdf.js';
-export {
-  type PdfExport,
-  usePdfExport,
-  type UsePdfExportOptions,
-} from './use-pdf-export.js';

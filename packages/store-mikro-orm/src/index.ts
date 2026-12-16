@@ -17,20 +17,35 @@ export {
   CatalogAuditRecorder,
   MySqlCatalogTraceStore,
 } from './audit-recorder.service';
-export { PrincipalRow, SnapshotRow } from './entities/governance';
 export {
-  AuditEventRow,
-  DashboardRow,
-  isRevisionSubject,
-  REVISION_SUBJECTS,
-  RevisionRow,
-  type RevisionSubject,
-  revisionKey,
-  SavedQueryRow,
-} from './entities/workspace';
+  CATALOG_STORE_ENTITY_MANAGER,
+  CATALOG_STORE_MIKRO_ORM,
+  // The function that binds those two tokens to a real connection. Absent until
+  // now, which left the pair of them exported and unusable by a host wiring the
+  // store into a module of its own: it could name the tokens and had no
+  // supported way to satisfy them.
+  catalogConnectionProviders,
+} from './context';
+export {
+  CATALOG_SQL_DIALECTS,
+  type CatalogSqlDialect,
+  coerceScalar,
+  dialectForPlatform,
+  MYSQL_DIALECT,
+  POSTGRES_DIALECT,
+} from './dialect';
 export { MikroOrmCatalogDirectory } from './directory.service';
-export { MySqlWorkspaceStore } from './workspace.store';
-export { MySqlPipelineStore } from './pipeline.store';
+export { PrincipalRow, SnapshotRow } from './entities/governance';
+// Everything, deliberately, and for the reason the catalog package's barrel
+// gave when it stopped listing `catalog.access` by hand: a list maintained
+// beside the file it lists falls behind it silently. This one had — `relations`
+// shipped as a column on `ObjectTypeRow` with `StoredRelation`, `PublishedRelation`
+// and `relationsOf` reachable only by deep-importing the entity file, so the
+// publisher that has to *describe* a link could not name the type of one and the
+// reader that has to survive a row predating the column could not reach the
+// accessor that does. Under `export *` the two cannot diverge at all, and a type
+// added here is exportable the moment it exists.
+export * from './entities/model';
 export {
   ConnectionRow,
   ConnectorRow,
@@ -43,73 +58,57 @@ export {
   WorkflowStageRow,
 } from './entities/pipeline';
 export {
+  AuditEventRow,
+  DashboardRow,
+  isRevisionSubject,
+  REVISION_SUBJECTS,
+  RevisionRow,
+  type RevisionSubject,
+  revisionKey,
+  SavedQueryRow,
+} from './entities/workspace';
+export {
   CatalogEnvironmentBundle,
   CatalogEnvironmentSet,
 } from './environment.bundle';
 export {
+  applyPromotion,
+  type PromotionOutcome,
+  type PromotionTarget,
+  promotionAuditEvent,
+  readPromotable,
+} from './environment.promotion';
+export {
   currentEnvironment,
   currentEnvironmentBundle,
-  requireEnvironmentBundle,
   RoutingCatalogRegistry,
   RoutingCatalogStore,
   RoutingPipelineStore,
   RoutingWorkspaceStore,
+  requireEnvironmentBundle,
   runInEnvironment,
 } from './environment.routing';
-export {
-  applyPromotion,
-  promotionAuditEvent,
-  type PromotionOutcome,
-  type PromotionTarget,
-  readPromotable,
-} from './environment.promotion';
-// Everything, deliberately, and for the reason the catalog package's barrel
-// gave when it stopped listing `catalog.access` by hand: a list maintained
-// beside the file it lists falls behind it silently. This one had — `relations`
-// shipped as a column on `ObjectTypeRow` with `StoredRelation`, `PublishedRelation`
-// and `relationsOf` reachable only by deep-importing the entity file, so the
-// publisher that has to *describe* a link could not name the type of one and the
-// reader that has to survive a row predating the column could not reach the
-// accessor that does. Under `export *` the two cannot diverge at all, and a type
-// added here is exportable the moment it exists.
-export * from './entities/model';
 export {
   BATCH_COLUMN,
   ident,
   LOADED_AT_COLUMN,
   outputAlias,
-  physicalColumn,
   PRINCIPAL_COLUMN,
+  physicalColumn,
   RESERVED_COLUMNS,
   ROW_COLUMN,
   SNAPSHOT_BATCH_INDEX,
-  SNAPSHOT_ROW_INDEX,
   SNAPSHOT_COLUMN,
+  SNAPSHOT_ROW_INDEX,
   tableFor,
   toPhysicalName,
   UnsafeIdentifierError,
 } from './identifiers';
 export {
-  // The window `listSnapshots` and `listSnapshotsWithRows` bound themselves by.
-  // Exported because a host reading a full list has to know whether it read all
-  // of them, and it was reachable only by deep-importing `dist/warehouse.store`
-  // — which flip does today, with a comment saying it should be raised upstream.
-  // This is that, raised: the alternative a host is left with is copying `500`
-  // into its own code, where it drifts silently, and a list quietly shorter than
-  // the truth is the failure this constant exists to make visible.
-  CATALOG_SNAPSHOT_LIST_LIMIT,
-  MikroOrmWarehouseStore,
-  MySqlWarehouseStore,
-  PostgresWarehouseStore,
-} from './warehouse.store';
-export {
-  CATALOG_SQL_DIALECTS,
-  type CatalogSqlDialect,
-  coerceScalar,
-  dialectForPlatform,
-  MYSQL_DIALECT,
-  POSTGRES_DIALECT,
-} from './dialect';
+  CATALOG_STORE_OPTIONS,
+  type CatalogStoreModuleOptions,
+} from './options';
+export { MySqlPipelineStore } from './pipeline.store';
 export {
   dropView,
   refreshView,
@@ -123,21 +122,22 @@ export {
   ensureCatalogSchema,
   MARKER_TABLE,
 } from './schema';
-export {
-  CATALOG_STORE_ENTITY_MANAGER,
-  CATALOG_STORE_MIKRO_ORM,
-  // The function that binds those two tokens to a real connection. Absent until
-  // now, which left the pair of them exported and unusable by a host wiring the
-  // store into a module of its own: it could name the tokens and had no
-  // supported way to satisfy them.
-  catalogConnectionProviders,
-} from './context';
-export {
-  CATALOG_STORE_OPTIONS,
-  type CatalogStoreModuleOptions,
-} from './options';
 export { CatalogMikroOrmStoreModule } from './store.module';
 export { StoredCatalogRegistry } from './stored-registry.service';
+export {
+  // The window `listSnapshots` and `listSnapshotsWithRows` bound themselves by.
+  // Exported because a host reading a full list has to know whether it read all
+  // of them, and it was reachable only by deep-importing `dist/warehouse.store`
+  // — which flip does today, with a comment saying it should be raised upstream.
+  // This is that, raised: the alternative a host is left with is copying `500`
+  // into its own code, where it drifts silently, and a list quietly shorter than
+  // the truth is the failure this constant exists to make visible.
+  CATALOG_SNAPSHOT_LIST_LIMIT,
+  MikroOrmWarehouseStore,
+  MySqlWarehouseStore,
+  PostgresWarehouseStore,
+} from './warehouse.store';
+export { MySqlWorkspaceStore } from './workspace.store';
 
 /**
  * Every entity this package owns. Spread into your MikroORM `entities`.

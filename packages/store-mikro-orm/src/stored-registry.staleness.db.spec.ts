@@ -2,8 +2,8 @@
 import 'reflect-metadata';
 import type { CatalogObjectTypeDef } from '@dudousxd/nestjs-catalog';
 import {
-  StoredCatalogRegistry,
   ensureCatalogSchema,
+  StoredCatalogRegistry,
 } from '@dudousxd/nestjs-catalog-store-mikro-orm';
 import type { StartedMySqlContainer } from '@testcontainers/mysql';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';

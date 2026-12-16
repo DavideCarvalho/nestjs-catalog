@@ -13,11 +13,11 @@ import { motion, useSpring } from 'motion/react';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  type SpringConfig,
   resolveTooltipBoxMotion,
+  type SpringConfig,
   useChartConfig,
 } from '../chart-config-context.js';
-import { type LineConfig, chartCssVars, useChart, useChartStable } from '../chart-context.js';
+import { chartCssVars, type LineConfig, useChart, useChartStable } from '../chart-context.js';
 import { weekdayDateFmt } from '../chart-formatters.js';
 import type { IndicatorFadeEdges } from '../indicator-fade.js';
 import { DateTicker } from './date-ticker.js';
@@ -49,10 +49,7 @@ export interface ChartTooltipProps {
    */
   indicatorColor?: string | ((point: Record<string, unknown>) => string);
   /** Custom content renderer for the tooltip box */
-  content?: (props: {
-    point: Record<string, unknown>;
-    index: number;
-  }) => React.ReactNode;
+  content?: (props: { point: Record<string, unknown>; index: number }) => React.ReactNode;
   /** Custom row renderer - return array of TooltipRow */
   rows?: (point: Record<string, unknown>) => TooltipRow[];
   /**

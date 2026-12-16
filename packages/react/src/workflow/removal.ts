@@ -1,4 +1,4 @@
-import { type WorkflowEdge, type WorkflowNode, nodeName } from './model.js';
+import { nodeName, type WorkflowEdge, type WorkflowNode } from './model.js';
 
 /**
  * Taking nodes out, and saying what went with them.

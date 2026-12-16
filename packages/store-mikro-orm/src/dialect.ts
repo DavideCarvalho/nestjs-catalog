@@ -41,8 +41,8 @@
  */
 
 import { createHash } from 'node:crypto';
-import { assertSafeIdentifier } from '@dudousxd/nestjs-catalog';
 import type { ScalarType } from '@dudousxd/nestjs-catalog';
+import { assertSafeIdentifier } from '@dudousxd/nestjs-catalog';
 
 /**
  * The engine-shaped half of the warehouse store.
@@ -660,9 +660,7 @@ export const CATALOG_SQL_DIALECTS: Record<CatalogSqlDialect['name'], CatalogSqlD
  * something it does not need to know. A host that wants certainty passes the
  * dialect explicitly.
  */
-export function dialectForPlatform(orm: {
-  em: { getPlatform(): object };
-}): CatalogSqlDialect {
+export function dialectForPlatform(orm: { em: { getPlatform(): object } }): CatalogSqlDialect {
   let current: object | null = orm.em.getPlatform();
   while (current) {
     const name = current.constructor?.name ?? '';

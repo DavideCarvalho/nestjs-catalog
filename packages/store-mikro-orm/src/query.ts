@@ -7,7 +7,7 @@ import type {
 import type { EntityManager } from '@mikro-orm/sql';
 import { BadRequestException } from '@nestjs/common';
 import { type CatalogSqlDialect, MYSQL_DIALECT } from './dialect';
-import { SNAPSHOT_COLUMN, outputAlias, physicalColumn, tableFor } from './identifiers';
+import { outputAlias, physicalColumn, SNAPSHOT_COLUMN, tableFor } from './identifiers';
 
 /**
  * `Mvr` -> `mvr`. The view a query writes in its FROM clause.

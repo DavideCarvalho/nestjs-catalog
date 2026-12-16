@@ -8,6 +8,10 @@ import {
 import type { Edge, Node } from '@xyflow/react';
 import { MarkerType } from '@xyflow/react';
 import {
+  nodeName,
+  unreachableFilterPredicateKind,
+  unreachableNodeKind,
+  unreachablePredicateKind,
   type WorkflowAggregateNode,
   type WorkflowBranchLabel,
   type WorkflowCallNode,
@@ -24,16 +28,11 @@ import {
   type WorkflowRenameNode,
   type WorkflowRunNode,
   type WorkflowSourceNode,
-  nodeName,
-  unreachableFilterOperator,
-  unreachableFilterPredicateKind,
-  unreachableNodeKind,
-  unreachablePredicateKind,
   workflowCallMode,
   workflowLookupUnmatched,
   workflowRenameUnnamed,
 } from './model.js';
-import { type WorkflowProblem, edgeId } from './validate.js';
+import { edgeId, type WorkflowProblem } from './validate.js';
 
 /**
  * Turning the stored graph into what React Flow draws, and back.

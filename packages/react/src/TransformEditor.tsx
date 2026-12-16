@@ -237,7 +237,11 @@ function ShapeBadge({
   language,
   code,
   mode,
-}: { language: TransformLanguage; code: string; mode: TransformMode }) {
+}: {
+  language: TransformLanguage;
+  code: string;
+  mode: TransformMode;
+}) {
   if (language === 'python') return null;
   const shape = transformShape(code);
   const isModule = shape === 'module';

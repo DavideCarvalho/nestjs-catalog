@@ -4,18 +4,18 @@ import {
   CatalogRegistry,
   type CatalogRelationDef,
   type CatalogSnapshot,
-  type RelationKind,
-  type ScalarType,
   curationActor,
   emitCatalog,
   isRelationKind,
+  type RelationKind,
+  type ScalarType,
 } from '@dudousxd/nestjs-catalog';
 import type { MikroORM } from '@mikro-orm/core';
 import type { EntityManager } from '@mikro-orm/sql';
 import { Inject, Injectable, Logger, type OnModuleInit } from '@nestjs/common';
 import { CATALOG_STORE_ENTITY_MANAGER, CATALOG_STORE_MIKRO_ORM } from './context';
 import { SnapshotRow } from './entities/governance';
-import { ObjectTypeRow, PropertyRow, type StoredRelation, relationsOf } from './entities/model';
+import { ObjectTypeRow, PropertyRow, relationsOf, type StoredRelation } from './entities/model';
 import { CATALOG_STORE_OPTIONS, type CatalogStoreModuleOptions } from './options';
 import { ensureCatalogSchema } from './schema';
 

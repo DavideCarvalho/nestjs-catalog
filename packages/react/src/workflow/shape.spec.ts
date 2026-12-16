@@ -30,14 +30,14 @@
 import type { WorkflowEdge, WorkflowNode } from '@dudousxd/nestjs-catalog/client';
 import { describe, expect, it } from 'vitest';
 import {
+  checkShapes,
   type ShapeKnowledge,
   type SourceColumn,
   type SourceShape,
   type TargetProperty,
   type TargetShape,
-  checkShapes,
 } from './shape';
-import { type WorkflowProblem, hasBlockingProblem, validateWorkflow } from './validate';
+import { hasBlockingProblem, validateWorkflow, type WorkflowProblem } from './validate';
 
 function source(id: string): WorkflowNode {
   return { id, name: id, kind: 'source', sourceKind: 'sql', config: {} };

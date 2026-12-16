@@ -113,7 +113,7 @@ describe('the streaming path reads a long line once', () => {
     vi.restoreAllMocks();
 
     expect(rows).toHaveLength(1);
-    expect((rows[0]?.text as string).length).toBe(size);
+    expect((rows[0]!.text as string).length).toBe(size);
     // Searching the whole carried line again after each 64 KiB chunk looks at
     // ~128 chunks' worth of a line growing to 8 MB: over 500 million characters.
     expect(scanned).toBeLessThan(3 * size);

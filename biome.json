@@ -1,91 +1,95 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
-  "vcs": {
-    "enabled": true,
-    "clientKind": "git",
-    "useIgnoreFile": true
-  },
-  "files": {
-    "ignore": [
-      "dist",
-      "node_modules",
-      "coverage",
-      ".turbo",
-      "website",
-      "**/generated"
-    ]
-  },
-  "organizeImports": {
-    "enabled": true
-  },
-  "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2,
-    "lineWidth": 100
-  },
-  "javascript": {
-    "parser": {
-      "unsafeParameterDecoratorsEnabled": true
-    },
-    "formatter": {
-      "quoteStyle": "single",
-      "trailingCommas": "all",
-      "semicolons": "always"
-    }
-  },
-  "json": {
-    "formatter": {
-      "enabled": false
-    }
-  },
-  "linter": {
-    "enabled": true,
-    "rules": {
-      "recommended": true,
-      "suspicious": {
-        "noExplicitAny": "warn",
-        "noArrayIndexKey": "warn",
-        "noShadowRestrictedNames": "warn"
-      },
-      "complexity": {
-        "noStaticOnlyClass": "off",
-        "noExcessiveCognitiveComplexity": "warn"
-      },
-      "style": {
-        "useImportType": "off",
-        "noUnusedTemplateLiteral": "warn"
-      },
-      "correctness": {
-        "useExhaustiveDependencies": "warn"
-      },
-      "performance": {
-        "noDelete": "warn"
-      },
-      "a11y": {
-        "useSemanticElements": "warn",
-        "noLabelWithoutControl": "warn"
-      }
-    }
-  },
-  "overrides": [
-    {
-      "include": [
-        "packages/react/src/charts/bklit/**"
-      ],
-      "linter": {
-        "rules": {
-          "complexity": {
-            "noExcessiveCognitiveComplexity": "off"
-          },
-          "correctness": {
-            "useExhaustiveDependencies": "off"
-          },
-          "a11y": {
-            "useSemanticElements": "off"
-          }
-        }
-      }
-    }
-  ]
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"files": {
+		"includes": [
+			"**",
+			"!**/dist",
+			"!**/node_modules",
+			"!**/coverage",
+			"!**/.turbo",
+			"!**/website",
+			"!**/generated",
+			"!**/*.md",
+			"!**/*.mdx",
+			"!**/*.yaml",
+			"!**/*.yml",
+			"!**/*.html",
+			"!**/*.css",
+			"!**/*.svg"
+		]
+	},
+	"assist": { "actions": { "source": { "organizeImports": "on" } } },
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "space",
+		"indentWidth": 2,
+		"lineWidth": 100
+	},
+	"javascript": {
+		"parser": {
+			"unsafeParameterDecoratorsEnabled": true
+		},
+		"formatter": {
+			"quoteStyle": "single",
+			"trailingCommas": "all",
+			"semicolons": "always"
+		}
+	},
+	"json": {
+		"formatter": {
+			"enabled": false
+		}
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"suspicious": {
+				"noExplicitAny": "warn",
+				"noArrayIndexKey": "warn",
+				"noShadowRestrictedNames": "warn"
+			},
+			"complexity": {
+				"noStaticOnlyClass": "off",
+				"noExcessiveCognitiveComplexity": "warn"
+			},
+			"style": {
+				"useImportType": "off",
+				"noUnusedTemplateLiteral": "warn"
+			},
+			"correctness": {
+				"useExhaustiveDependencies": "warn"
+			},
+			"performance": {
+				"noDelete": "warn"
+			},
+			"a11y": {
+				"useSemanticElements": "warn",
+				"noLabelWithoutControl": "warn"
+			}
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["**/packages/react/src/charts/bklit/**"],
+			"linter": {
+				"rules": {
+					"complexity": {
+						"noExcessiveCognitiveComplexity": "off"
+					},
+					"correctness": {
+						"useExhaustiveDependencies": "off"
+					},
+					"a11y": {
+						"useSemanticElements": "off"
+					}
+				}
+			}
+		}
+	]
 }

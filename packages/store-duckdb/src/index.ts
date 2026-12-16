@@ -1,5 +1,6 @@
 export { coerce, duckDbType, normalise } from './column-types';
 export { configureS3, DuckDbConnection, openDuckDb, quoteLiteral } from './duckdb';
+export { DuckDbWarehouseStore } from './duckdb-warehouse.store';
 export { predicateFor } from './filters';
 export {
   BATCH_COLUMN,
@@ -10,9 +11,9 @@ export {
   PRINCIPAL_COLUMN,
   RESERVED_COLUMNS,
   ROW_COLUMN,
+  SNAPSHOT_COLUMN,
   snapshotPrefix,
   snapshotRecordKey,
-  SNAPSHOT_COLUMN,
   typePrefix,
 } from './identifiers';
 export { ensureLocalRoot, isS3Root, localObjectStore, type ObjectStore } from './object-store';
@@ -28,4 +29,3 @@ export {
   type SnapshotCatalog,
 } from './snapshots';
 export { CatalogDuckDbStoreModule } from './store.module';
-export { DuckDbWarehouseStore } from './duckdb-warehouse.store';

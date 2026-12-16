@@ -7,7 +7,7 @@
  * `cn`, which is the same function. Nothing else is modified, so re-syncing
  * with upstream stays a diff rather than a merge.
  */
-import { Children, Fragment, type ReactElement, type ReactNode, isValidElement } from 'react';
+import { Children, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { isChartClipPassthrough } from './chart-child-passthrough.js';
 import type { ProjectionPoint } from './projection-utils.js';
 import { projectionDateExtents, projectionValueExtents } from './projection-utils.js';

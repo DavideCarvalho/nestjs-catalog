@@ -33,9 +33,9 @@ import {
   passthroughScope,
 } from './seams';
 import {
-  SECRET_ENV_ALLOW_VAR,
   describeSecretEnvAllowlist,
   installSecretEnvAllowlist,
+  SECRET_ENV_ALLOW_VAR,
   secretEnvAllowlist,
   secretEnvAllowlistSource,
 } from './secret-env-allowlist';
@@ -534,7 +534,6 @@ class SecretEnvAllowlistAnnouncer implements OnApplicationBootstrap {
   }
 }
 
+export type { Type };
 /** Re-exported so a deployment can name the variable it has to set. */
 export { SECRET_ENV_ALLOW_VAR };
-
-export type { Type };

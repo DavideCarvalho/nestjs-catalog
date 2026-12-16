@@ -9,11 +9,11 @@
  */
 import {
   Children,
+  cloneElement,
   Fragment,
+  isValidElement,
   type ReactElement,
   type ReactNode,
-  cloneElement,
-  isValidElement,
 } from 'react';
 
 /** Marker on wrapper components whose single child should inherit clip classification. */

@@ -1,33 +1,12 @@
 import type { MikroORM } from '@mikro-orm/core';
-/**
- * That the persisted catalog has links, which is the difference between an
- * ontology and a list of tables.
- *
- * WHY THIS FILE EXISTS
- * --------------------
- * The library registry has read relations off the ORM since the beginning. The
- * stored registry — the one a real deployment runs, because it serves types that
- * arrived over the wire from applications whose entity classes are not here —
- * answered `relations: []`, `stats.relations: 0` and `edges: []`, hardcoded. So
- * `Mvr` and `Base` both existed in the catalog and nothing recorded that an MVR
- * belongs to a base. The graph drew nodes and no lines, and the type page said,
- * in as many words, that nothing linked to or from anything.
- *
- * Nothing here is derivable and nothing ever will be: there are no foreign keys
- * in the warehouse, every published type lands as a flat snapshot, and a
- * `base_id` column beside a type called `Base` is a strong hint and a bad edge.
- * So these tests are about a link arriving, surviving a re-publish, and being
- * drawn once.
- */
-import type { EntityManager } from '@mikro-orm/sql';
 import { describe, expect, it, vi } from 'vitest';
 import { SnapshotRow } from './entities/governance';
 import {
   ObjectTypeRow,
   PropertyRow,
   type PublishedRelation,
-  type StoredRelation,
   relationsOf,
+  type StoredRelation,
 } from './entities/model';
 import { StoredCatalogRegistry } from './stored-registry.service';
 

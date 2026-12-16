@@ -5,10 +5,10 @@ import type {
 } from '@dudousxd/nestjs-catalog';
 import {
   type RemoteTask,
+  runStepHandler,
   VERSION_UNDECLARED_TAG,
   type WorkflowCtx,
   WorkflowSuspended,
-  runStepHandler,
 } from '@dudousxd/nestjs-durable-core';
 import { describe, expect, it, vi } from 'vitest';
 import { LOG_LINE_CHARS } from './run-logs';

@@ -15,8 +15,8 @@ import {
   type SnapshotRef,
   type WorkflowNode,
 } from '@dudousxd/nestjs-catalog';
-import { type CanActivate, type ExecutionContext, Injectable, Module } from '@nestjs/common';
 import type { INestApplication } from '@nestjs/common';
+import { type CanActivate, type ExecutionContext, Injectable, Module } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

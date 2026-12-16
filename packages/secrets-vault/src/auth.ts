@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { VaultTransitError } from './errors';
-import { type VaultHttp, isRecord } from './http';
+import { isRecord, type VaultHttp } from './http';
 
 /**
  * How this package gets a token, and whose problem it is when the token dies.

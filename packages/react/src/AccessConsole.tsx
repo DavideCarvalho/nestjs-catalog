@@ -50,13 +50,7 @@ export interface AccessConsoleProps {
   intro?: string;
 }
 
-function PeopleSearch({
-  value,
-  onChange,
-}: {
-  value: string;
-  onChange: (next: string) => void;
-}) {
+function PeopleSearch({ value, onChange }: { value: string; onChange: (next: string) => void }) {
   return (
     <label className="mt-3 block">
       <span className="sr-only">Search people</span>
@@ -627,15 +621,7 @@ function PrincipalCard({ principal }: { principal: CatalogPrincipalSummary }) {
   );
 }
 
-function Section({
-  title,
-  note,
-  children,
-}: {
-  title: string;
-  note: string;
-  children: ReactNode;
-}) {
+function Section({ title, note, children }: { title: string; note: string; children: ReactNode }) {
   return (
     <div className="mt-10">
       <h2 className="text-sm font-semibold tracking-tight">{title}</h2>
@@ -653,13 +639,7 @@ function Placeholder({ children }: { children: ReactNode }) {
   );
 }
 
-function Failed({
-  message,
-  onRetry,
-}: {
-  message: string;
-  onRetry: () => void;
-}) {
+function Failed({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
     <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-6 text-center dark:border-red-900 dark:bg-red-950/40">
       <p className="text-sm text-red-700 dark:text-red-300">{message}</p>

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   CATALOG_SECRET_VAULT,
+  isSealedSecret,
   RefusingSecretVault,
   SecretOpenFailedError,
   SecretVaultNotConfiguredError,
   UNCONFIGURED_VAULT,
-  isSealedSecret,
 } from './catalog.secrets';
 import * as barrel from './index';
 

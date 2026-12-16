@@ -11,7 +11,7 @@ import { Injectable } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterEach, describe, expect, it } from 'vitest';
-import { CATALOG_EVENTS, UNATTRIBUTED_PRINCIPAL_ID, channelNameFor } from './catalog.events';
+import { CATALOG_EVENTS, channelNameFor, UNATTRIBUTED_PRINCIPAL_ID } from './catalog.events';
 import { CatalogModule } from './catalog.module';
 import { InMemoryCatalogOverlayStore } from './catalog.overlay-store';
 import type { CatalogPrincipal } from './catalog.principal';
@@ -25,8 +25,6 @@ import {
   type CatalogAuditEvent,
   type CatalogWorkspaceStore,
   type Dashboard,
-  type DashboardCard,
-  type SaveQueryInput,
   type SavedQuery,
 } from './catalog.workspace';
 

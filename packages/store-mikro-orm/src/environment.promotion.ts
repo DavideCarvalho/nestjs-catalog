@@ -26,15 +26,15 @@ import type {
   PromotableTransform,
 } from '@dudousxd/nestjs-catalog';
 import {
-  PROMOTION_AUDIT_EVENT,
   effectiveChanges,
   isPromotable,
+  PROMOTION_AUDIT_EVENT,
   supportsWorkflows,
   transformMode,
 } from '@dudousxd/nestjs-catalog';
 import type { EntityManager } from '@mikro-orm/sql';
 import { BadRequestException, Logger } from '@nestjs/common';
-import { ObjectTypeRow, PropertyRow, type StoredRelation, relationsOf } from './entities/model';
+import { ObjectTypeRow, PropertyRow, relationsOf, type StoredRelation } from './entities/model';
 import type { CatalogEnvironmentBundle } from './environment.bundle';
 import { tableFor } from './identifiers';
 import type { StoredCatalogRegistry } from './stored-registry.service';

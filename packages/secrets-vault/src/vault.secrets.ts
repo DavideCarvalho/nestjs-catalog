@@ -4,12 +4,10 @@ import { VaultTransitError } from './errors';
 import { VaultHttp } from './http';
 import {
   type ResolvedVaultOptions,
-  type VaultTransitSecretVaultOptions,
   resolveOptions,
+  type VaultTransitSecretVaultOptions,
 } from './options';
 import {
-  TransitClient,
-  type TransitKeyRef,
   assertPath,
   bindingFor,
   decodeBase64,
@@ -17,6 +15,8 @@ import {
   formatKeyId,
   isTransitCiphertext,
   parseKeyId,
+  TransitClient,
+  type TransitKeyRef,
 } from './transit';
 
 /**

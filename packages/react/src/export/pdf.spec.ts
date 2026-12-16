@@ -17,12 +17,12 @@
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  type ChartPdfSource,
-  type SvgRasteriser,
   buildChartPdfSource,
+  type ChartPdfSource,
   exportSvgAsPdf,
   getPdfExporter,
   registerPdfExporter,
+  type SvgRasteriser,
   subscribeToPdfExporter,
 } from './pdf';
 

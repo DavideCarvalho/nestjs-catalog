@@ -8,9 +8,9 @@ import type {
   DashboardCard,
   DashboardSummary,
   QueryVisualization,
-  SaveQueryInput,
   SavedQuery,
   SavedQuerySummary,
+  SaveQueryInput,
 } from '@dudousxd/nestjs-catalog';
 import { CATALOG_REVISION_LIMIT } from '@dudousxd/nestjs-catalog';
 import type { EntityManager } from '@mikro-orm/sql';
@@ -21,8 +21,8 @@ import {
   DashboardRow,
   RevisionRow,
   type RevisionSubject,
-  SavedQueryRow,
   revisionKey,
+  SavedQueryRow,
 } from './entities/workspace';
 
 /**

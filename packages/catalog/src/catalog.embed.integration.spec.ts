@@ -14,8 +14,8 @@ import { InMemoryCatalogOverlayStore } from './catalog.overlay-store';
 import {
   type CatalogPrincipal,
   type CatalogScope,
-  StaticKeyPrincipalResolver,
   hasScope,
+  StaticKeyPrincipalResolver,
 } from './catalog.principal';
 import type {
   CatalogQueryRelation,

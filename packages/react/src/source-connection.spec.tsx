@@ -48,10 +48,10 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { installCodeSurfaceDom } from '../../../test/jsdom-code-surface';
-import { WorkflowCanvas } from './WorkflowCanvas';
 import { CONNECTABLE_KINDS, CONNECTION_KINDS } from './connection-form';
 import { CatalogProvider, type CatalogTransport } from './context';
 import { usesConnection } from './source-fields';
+import { WorkflowCanvas } from './WorkflowCanvas';
 
 installCodeSurfaceDom();
 

@@ -1,9 +1,9 @@
 import type { TelescopeExtension } from '@dudousxd/nestjs-telescope';
-import { catalogLiveProviders } from './catalog-live-providers.js';
-import { catalogTraceProviders } from './catalog-trace-providers.js';
 import { type CatalogDashboardOptions, catalogDashboard } from './catalog.dashboard.js';
 import { CATALOG_ENTRY_TYPE } from './catalog.shared.js';
 import { CatalogWatcher, type CatalogWatcherOptions } from './catalog.watcher.js';
+import { catalogLiveProviders } from './catalog-live-providers.js';
+import { catalogTraceProviders } from './catalog-trace-providers.js';
 
 /** Options for {@link catalogTelescopeExtension}. */
 export interface CatalogTelescopeOptions extends CatalogWatcherOptions, CatalogDashboardOptions {}

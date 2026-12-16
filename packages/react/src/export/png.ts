@@ -1,6 +1,6 @@
 import {
-  type SerializeSvgOptions,
   type SerializedSvg,
+  type SerializeSvgOptions,
   serializeSvg,
   svgToDataUri,
 } from './serialize.js';

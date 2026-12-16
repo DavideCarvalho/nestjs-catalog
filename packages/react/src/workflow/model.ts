@@ -25,10 +25,13 @@ export type {
   CallableWorkflowRef,
   CatalogWorkflow,
   CatalogWorkflowRelease,
+  WorkflowAggregate,
+  WorkflowAggregateFunction,
+  WorkflowAggregateNode,
   WorkflowBranchLabel,
-  WorkflowEdge,
   WorkflowCallMode,
   WorkflowCallNode,
+  WorkflowEdge,
   WorkflowEnvPredicate,
   WorkflowFilterAll,
   WorkflowFilterAny,
@@ -44,14 +47,11 @@ export type {
   WorkflowGraph,
   WorkflowIfNode,
   WorkflowIfPredicate,
-  WorkflowAggregate,
-  WorkflowAggregateFunction,
-  WorkflowAggregateNode,
+  WorkflowLookupNode,
+  WorkflowLookupUnmatched,
   WorkflowNode,
   WorkflowNodeKind,
   WorkflowPredicateKind,
-  WorkflowLookupNode,
-  WorkflowLookupUnmatched,
   WorkflowRenameNode,
   WorkflowRenameUnnamed,
   WorkflowRowCountPredicate,
@@ -62,11 +62,19 @@ export type {
 } from '@dudousxd/nestjs-catalog/client';
 
 export {
+  // The aggregate rules, core's for the reason every rule here is core's: an
+  // inspector that offered a function the fold cannot compute would save a
+  // graph that fails inside a durable step, and one with its own copy of the
+  // group ceiling would show a person a bound the runner does not enforce.
+  // `workflowAggregateOutputColumns` is the payoff of the config being data —
+  // the columns leaving the node, exactly, which no other kind can say.
+  aggregateRefusals,
   // Whether an announced workflow may be committed onto a call node. Core's,
   // not a copy: the picker greys an entry out and the server reasons about the
   // same list, and two copies of that rule is a picker that eventually offers
   // something the rest of the system will not accept.
   callableWorkflowBlock,
+  isWorkflowAggregateFunction,
   isWorkflowBranchLabel,
   isWorkflowFilterOperator,
   isWorkflowFilterPredicate,
@@ -76,29 +84,7 @@ export {
   isWorkflowLookupUnmatched,
   isWorkflowNodeKind,
   isWorkflowPredicateKind,
-  isWorkflowAggregateFunction,
   isWorkflowRenameUnnamed,
-  // The aggregate rules, core's for the reason every rule here is core's: an
-  // inspector that offered a function the fold cannot compute would save a
-  // graph that fails inside a durable step, and one with its own copy of the
-  // group ceiling would show a person a bound the runner does not enforce.
-  // `workflowAggregateOutputColumns` is the payoff of the config being data —
-  // the columns leaving the node, exactly, which no other kind can say.
-  aggregateRefusals,
-  workflowAggregateColumns,
-  workflowAggregateJoinMaxLength,
-  workflowAggregateMaxGroups,
-  workflowAggregateNeedsColumn,
-  workflowAggregateOutputColumns,
-  workflowAggregateSeparator,
-  // The rename rules, core's for the reason every rule here is core's: a form
-  // that checked a target name against its own copy of the identifier pattern
-  // would accept a name the server refuses, after Save — and `workflowKnownColumns`
-  // is what lets the inspector say which columns actually reach a node instead of
-  // guessing.
-  renameColumnRefusals,
-  workflowKnownColumns,
-  workflowRenameUnnamed,
   // The lookup rules, core's for the same reason. `workflowLookupColumns` is the
   // one that earns its place on this screen: a lookup is the only node whose two
   // inputs are not interchangeable, so an inspector that worked out for itself
@@ -106,36 +92,20 @@ export {
   // exists on the reference — a join that matches nothing, which is the failure
   // the node was built to end.
   lookupConfigRefusals,
-  workflowLookupColumns,
-  workflowLookupUnmatched,
-  // The two wire formats a call node can be authored in, plus the reader that
-  // applies the default. Core's, not a copy, for the reason every rule here is:
-  // an inspector offering a mode the runner cannot build a payload for is a
-  // graph somebody saves and a child run that fails, and a screen carrying its
-  // own `?? 'envelope'` would eventually disagree with `workflowGraphHash` and
-  // show unsaved changes on a graph nobody edited.
-  WORKFLOW_CALL_MODES,
+  // The rename rules, core's for the reason every rule here is core's: a form
+  // that checked a target name against its own copy of the identifier pattern
+  // would accept a name the server refuses, after Save — and `workflowKnownColumns`
+  // is what lets the inspector say which columns actually reach a node instead of
+  // guessing.
+  renameColumnRefusals,
+  unreachableAggregateFunction,
   unreachableCallMode,
-  workflowCallMode,
   unreachableFilterOperator,
   unreachableFilterPredicateKind,
+  unreachableLookupUnmatched,
   unreachableNodeKind,
   unreachablePredicateKind,
-  unreachableAggregateFunction,
-  unreachableLookupUnmatched,
   unreachableRenameUnnamed,
-  // Core's, not a copy, for the reason every other rule here is core's: the
-  // inspector has to offer exactly the acknowledgements `validateWorkflow`
-  // requires, and a screen that worked out its own list would offer a set the
-  // server then refuses — with the person having ticked a box to be told no.
-  workflowNarrowedTypes,
-  WORKFLOW_BRANCH_LABELS,
-  WORKFLOW_FILTER_COLUMN_PATTERN,
-  WORKFLOW_FILTER_MAX_DEPTH,
-  WORKFLOW_FILTER_MAX_VALUES,
-  WORKFLOW_FILTER_OPERATORS,
-  WORKFLOW_FILTER_PREDICATE_KINDS,
-  WORKFLOW_PREDICATE_KINDS,
   WORKFLOW_AGGREGATE_DEFAULT_SEPARATOR,
   WORKFLOW_AGGREGATE_FUNCTIONS,
   WORKFLOW_AGGREGATE_GROUPS_CEILING,
@@ -145,13 +115,43 @@ export {
   WORKFLOW_AGGREGATE_MAX_GROUP_BY,
   WORKFLOW_AGGREGATE_MAX_GROUPS,
   WORKFLOW_AGGREGATE_MAX_SEPARATOR,
+  WORKFLOW_BRANCH_LABELS,
+  // The two wire formats a call node can be authored in, plus the reader that
+  // applies the default. Core's, not a copy, for the reason every rule here is:
+  // an inspector offering a mode the runner cannot build a payload for is a
+  // graph somebody saves and a child run that fails, and a screen carrying its
+  // own `?? 'envelope'` would eventually disagree with `workflowGraphHash` and
+  // show unsaved changes on a graph nobody edited.
+  WORKFLOW_CALL_MODES,
+  WORKFLOW_FILTER_COLUMN_PATTERN,
+  WORKFLOW_FILTER_MAX_DEPTH,
+  WORKFLOW_FILTER_MAX_VALUES,
+  WORKFLOW_FILTER_OPERATORS,
+  WORKFLOW_FILTER_PREDICATE_KINDS,
   WORKFLOW_LOOKUP_MAX_FIELDS,
   WORKFLOW_LOOKUP_MAX_REFERENCE_ROWS,
   WORKFLOW_LOOKUP_UNMATCHED,
-  WORKFLOW_RENAME_MAX_COLUMNS,
-  WORKFLOW_RENAME_UNNAMED,
   WORKFLOW_NODE_ID_PATTERN,
   WORKFLOW_NODE_KINDS,
+  WORKFLOW_PREDICATE_KINDS,
+  WORKFLOW_RENAME_MAX_COLUMNS,
+  WORKFLOW_RENAME_UNNAMED,
+  workflowAggregateColumns,
+  workflowAggregateJoinMaxLength,
+  workflowAggregateMaxGroups,
+  workflowAggregateNeedsColumn,
+  workflowAggregateOutputColumns,
+  workflowAggregateSeparator,
+  workflowCallMode,
+  workflowKnownColumns,
+  workflowLookupColumns,
+  workflowLookupUnmatched,
+  // Core's, not a copy, for the reason every other rule here is core's: the
+  // inspector has to offer exactly the acknowledgements `validateWorkflow`
+  // requires, and a screen that worked out its own list would offer a set the
+  // server then refuses — with the person having ticked a box to be told no.
+  workflowNarrowedTypes,
+  workflowRenameUnnamed,
 } from '@dudousxd/nestjs-catalog/client';
 
 import {

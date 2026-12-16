@@ -4,9 +4,9 @@ import {
   UnsafeIdentifierError,
 } from '@dudousxd/nestjs-catalog';
 import {
-  ObjectTypeRow,
   ident as mysqlIdent,
   physicalColumn as mysqlPhysicalColumn,
+  ObjectTypeRow,
 } from '@dudousxd/nestjs-catalog-store-mikro-orm';
 import { BadRequestException, Logger } from '@nestjs/common';
 import { afterEach, describe, expect, it, vi } from 'vitest';

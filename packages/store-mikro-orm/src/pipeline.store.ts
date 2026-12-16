@@ -14,7 +14,6 @@ import type {
   CatalogWorkflowReleaseStore,
   CatalogWorkflowStore,
   ConnectionCheck,
-  ConnectorKind,
   ConnectorRun,
   DeleteReconciliation,
   ReusableNodeBody,
@@ -22,7 +21,6 @@ import type {
   SealedSecret,
   SecretContext,
   StoredLoadExpectation,
-  TransformLanguage,
   TransformMode,
   WorkflowEdge,
   WorkflowExecutionMode,
@@ -33,13 +31,9 @@ import type {
   WorkflowStatus,
 } from '@dudousxd/nestjs-catalog';
 import {
+  applyReusableNode,
   CATALOG_REVISION_LIMIT,
   CATALOG_SECRET_VAULT,
-  RefusingSecretVault,
-  SecretOpenFailedError,
-  SecretSealFailedError,
-  SecretVaultNotConfiguredError,
-  applyReusableNode,
   decodeStageRows,
   emitCatalog,
   encodeStageRows,
@@ -55,10 +49,12 @@ import {
   isWorkflowNode,
   isWorkflowSkipReason,
   isWorkflowStatus,
+  RefusingSecretVault,
+  SecretOpenFailedError,
+  SecretSealFailedError,
+  SecretVaultNotConfiguredError,
   validateWorkflow,
-  workflowColumnX,
   workflowGraphHash,
-  workflowRowY,
 } from '@dudousxd/nestjs-catalog';
 import type { EntityManager } from '@mikro-orm/sql';
 import {
@@ -1333,7 +1329,7 @@ export class MySqlPipelineStore
     // Validation guarantees exactly one sink, so this cannot be absent here even
     // though it can be on the draft this was a second ago.
     const sink = workflow.nodes.find((node) => node.kind === 'sink');
-    if (!sink || sink.kind !== 'sink') {
+    if (sink?.kind !== 'sink') {
       throw new BadRequestException(
         `"${row.name}" has no sink node, so nothing would ever be committed.`,
       );
@@ -1930,11 +1926,7 @@ export class MySqlPipelineStore
    * are different facts here: `readStage` can honestly say "no rows", and a
    * payload reader cannot invent an encoding for a row that was never written.
    */
-  async readStagePayload(ref: {
-    runId: string;
-    nodeId: string;
-    batch: number;
-  }): Promise<unknown> {
+  async readStagePayload(ref: { runId: string; nodeId: string; batch: number }): Promise<unknown> {
     const em = this.em.fork();
     const row = await em.findOne(WorkflowStageRow, {
       id: stageKey(ref.runId, ref.nodeId, ref.batch),

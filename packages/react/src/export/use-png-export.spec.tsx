@@ -103,6 +103,7 @@ describe('usePngExport', () => {
 
   it('resolves to null on failure instead of rejecting', async () => {
     let outcome: unknown = 'not run';
+    // biome-ignore lint/correctness/noComponentHookFactories: test-local component captures the outcome variable
     function ReturnHarness() {
       const ref = useRef<HTMLDivElement | null>(null);
       const { exportPng } = usePngExport();

@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   ALLOW_EVERY_SECRET_ENV,
-  SECRET_ENV_ALLOW_VAR,
   admitsSecretEnv,
   credentialUnavailable,
   describeSecretEnvAllowlist,
   installSecretEnvAllowlist,
   normaliseSecretEnvPatterns,
+  SECRET_ENV_ALLOW_VAR,
   secretEnvAllowlist,
   secretEnvAllowlistSource,
 } from './secret-env-allowlist';

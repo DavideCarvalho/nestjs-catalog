@@ -1,4 +1,4 @@
-import type { EntityManager } from '@mikro-orm/core';
+import type { EntityManager, FindOptions } from '@mikro-orm/core';
 import { BadRequestException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { CATALOG_FILTER_OPERATORS, type CatalogResolvedFilter } from '../catalog.filters';
 import { MikroOrmCatalogRegistry } from '../catalog.registry';
@@ -64,7 +64,10 @@ export class MikroOrmReadStore implements CatalogFilteringReadStore {
       limit: size,
       offset: (page - 1) * size,
       orderBy: buildOrderBy(type, query.sort, query.dir),
-      fields,
+      // The catalog has already checked these names against the type's
+      // properties at runtime; the entity is a generic class here, so its
+      // compile-time field paths cannot express them.
+      fields: fields as unknown as FindOptions<Record<string, unknown>, never, string>['fields'],
     });
 
     return {

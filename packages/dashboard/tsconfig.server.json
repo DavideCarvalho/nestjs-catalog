@@ -4,7 +4,10 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "outDir": "dist/server",
-    "rootDir": "src/server"
+    "rootDir": "src/server",
+    "types": [
+      "node"
+    ]
   },
   "include": [
     "src/server/**/*.ts"

@@ -467,6 +467,7 @@ describe('useOpenCatalogConsole', () => {
     // The reason the options live in a ref. A new `open` on every render defeats memoising
     // anything downstream, and a launcher in a list re-renders constantly.
     const seen = new Set<() => void>();
+    // biome-ignore lint/correctness/noComponentHookFactories: test-local component captures the probe set
     function Probe({ tick }: { tick: number }) {
       const { open } = useOpenCatalogConsole({ fetch: never, navigate: () => {} });
       seen.add(open);

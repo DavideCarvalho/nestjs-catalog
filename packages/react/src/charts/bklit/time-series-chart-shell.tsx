@@ -14,11 +14,11 @@ import { bisector, extent } from 'd3-array';
 import type { Transition } from 'motion/react';
 import {
   Children,
-  type ReactElement,
-  type ReactNode,
   cloneElement,
   isValidElement,
   memo,
+  type ReactElement,
+  type ReactNode,
   useCallback,
   useEffect,
   useMemo,
@@ -53,7 +53,7 @@ import {
   mergeProjectionXDomainMax,
   mergeProjectionYDomain,
 } from './projection-config.js';
-import { type ReferenceAreaConfig, extractReferenceAreaConfigs } from './reference-area-config.js';
+import { extractReferenceAreaConfigs, type ReferenceAreaConfig } from './reference-area-config.js';
 import { ReferenceAreaRegistrationContext } from './reference-area-registration-context.js';
 import { computeSeriesBarRevealClipPadding, computeSeriesBarWidth } from './series-bar-layout.js';
 import { useStaticChartPreview } from './static-chart-preview-context.js';
@@ -61,8 +61,8 @@ import { useAnimatedYDomains } from './use-animated-y-domains.js';
 import { useChartInteraction } from './use-chart-interaction.js';
 import { useChartPhaseOrchestrator } from './use-chart-phase-orchestrator.js';
 import {
-  DEFAULT_Y_AXIS_ID,
   buildYScalesFromDomains,
+  DEFAULT_Y_AXIS_ID,
   getPrimaryYScale,
   groupLinesByYAxisId,
 } from './y-axis-scales.js';

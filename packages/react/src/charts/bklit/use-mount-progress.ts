@@ -9,7 +9,7 @@
  * `cn`, which is the same function. Nothing else is modified, so re-syncing
  * with upstream stays a diff rather than a merge.
  */
-import { type Transition, animate, useMotionValue } from 'motion/react';
+import { animate, type Transition, useMotionValue } from 'motion/react';
 import { useEffect, useRef } from 'react';
 import { DEFAULT_CHART_ENTER_TRANSITION } from './animation.js';
 

@@ -18,12 +18,12 @@
  * *nothing is offered that would be refused*, and a future change that restates a rule here so a
  * menu can be "smart" turns them red.
  */
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, type Mock, vi } from 'vitest';
 import {
+  buildCanvasMenu,
   type CanvasMenuActions,
   type CanvasMenuContext,
   type CanvasMenuSection,
-  buildCanvasMenu,
 } from './canvas-menu';
 import { WORKFLOW_NODE_KINDS, type WorkflowEdge, type WorkflowNode } from './model';
 
@@ -68,7 +68,7 @@ function node(id: string, kind: WorkflowNode['kind'], name = id): WorkflowNode {
 
 /** Every action, spied, so a test can assert what an item actually asked the canvas to do. */
 function actions(): CanvasMenuActions & {
-  [K in keyof CanvasMenuActions]: ReturnType<typeof vi.fn>;
+  [K in keyof CanvasMenuActions]: Mock<CanvasMenuActions[K]>;
 } {
   return {
     inspect: vi.fn(),

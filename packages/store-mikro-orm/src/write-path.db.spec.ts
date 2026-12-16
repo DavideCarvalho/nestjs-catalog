@@ -4,11 +4,11 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { type CatalogDatabase, openCatalogDatabase, startMySql } from '../test/mysql-harness';
 import {
   BATCH_COLUMN,
+  ident,
   ROW_COLUMN,
   SNAPSHOT_BATCH_INDEX,
   SNAPSHOT_COLUMN,
   SNAPSHOT_ROW_INDEX,
-  ident,
   tableFor,
 } from './identifiers';
 import { MySqlPipelineStore } from './pipeline.store';

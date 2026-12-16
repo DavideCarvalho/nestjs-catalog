@@ -2,9 +2,9 @@ import type { CatalogConnector, CatalogObjectTypeDef } from '@dudousxd/nestjs-ca
 import { describe, expect, it } from 'vitest';
 import {
   type ConnectorSchemaDiscovery,
+  columnsFromSqlDescription,
   type DiscoveredColumn,
   type DiscoverySource,
-  columnsFromSqlDescription,
   discoverSourceSchema,
   driftFrom,
   flagUnusableNames,

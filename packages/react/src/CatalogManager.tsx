@@ -19,13 +19,13 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { CoverageLedger } from './CoverageLedger.js';
+import { cn } from './cn.js';
+import { catalogQueryKeys, useCatalogClient } from './context.js';
 import { EditableField } from './EditableField.js';
+import { type Freshness, freshnessOf, isWorthFlagging } from './freshness.js';
 import { LoadExpectationSection } from './LoadExpectationSection.js';
 import { LoadedBySection } from './LoadedBySection.js';
 import { paramFromLocation } from './ObjectExplorer.js';
-import { cn } from './cn.js';
-import { catalogQueryKeys, useCatalogClient } from './context.js';
-import { type Freshness, freshnessOf, isWorthFlagging } from './freshness.js';
 import { DataTable } from './ui/data-table.js';
 import { RichTextField } from './ui/rich-text-field.js';
 import { Tooltip, TooltipProvider } from './ui/tooltip.js';

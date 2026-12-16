@@ -5,9 +5,9 @@ import {
   type CatalogEnvironment,
   type CatalogWorkspaceStore,
   type Dashboard,
-  type SaveQueryInput,
-  type SavedQuery,
   emitCatalog,
+  type SavedQuery,
+  type SaveQueryInput,
 } from '@dudousxd/nestjs-catalog';
 import { EntityManager } from '@mikro-orm/sql';
 import { Test } from '@nestjs/testing';

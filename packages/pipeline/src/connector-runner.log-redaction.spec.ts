@@ -1,6 +1,10 @@
 import { subscribe, unsubscribe } from 'node:diagnostics_channel';
-import { CATALOG_EVENTS, type ConnectorRun, type SnapshotRef } from '@dudousxd/nestjs-catalog';
-import { channelNameFor } from '@dudousxd/nestjs-catalog';
+import {
+  CATALOG_EVENTS,
+  type ConnectorRun,
+  channelNameFor,
+  type SnapshotRef,
+} from '@dudousxd/nestjs-catalog';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConnectorRunnerService } from './connector-runner.service';
 import { SOURCES } from './sources';

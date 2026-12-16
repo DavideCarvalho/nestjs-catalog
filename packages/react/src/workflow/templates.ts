@@ -4,16 +4,13 @@ import {
   CONNECTOR_KINDS,
   type ConnectorKind,
   type DeleteReconciliation,
+  isSafeIdentifier,
   type LoadExpectationInput,
+  physicalColumn,
   type TransformLanguage,
   type WorkflowEdge,
   type WorkflowNode,
   type WorkflowNodeKind,
-  type WorkflowSinkNode,
-  type WorkflowSourceNode,
-  type WorkflowTransformNode,
-  isSafeIdentifier,
-  physicalColumn,
 } from '@dudousxd/nestjs-catalog/client';
 
 /**
@@ -218,8 +215,7 @@ export interface TemplatePlan {
 }
 
 export type TemplateOutcome =
-  | { ok: true; plan: TemplatePlan }
-  | { ok: false; refusals: readonly TemplateRefusal[] };
+  { ok: true; plan: TemplatePlan } | { ok: false; refusals: readonly TemplateRefusal[] };
 
 /* -------------------------------------------------------------------------- */
 /* Lists derived from the library's own, so a new kind fails the build         */

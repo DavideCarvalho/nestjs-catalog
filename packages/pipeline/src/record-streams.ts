@@ -192,7 +192,7 @@ function stopFinder(
 function earliest(a: number, b: number): number {
   if (a === -1) return b;
   if (b === -1) return a;
-  return a < b ? a : b;
+  return Math.min(a, b);
 }
 
 /** One `\r` off the end of a row's last field, so CRLF reads like LF. */

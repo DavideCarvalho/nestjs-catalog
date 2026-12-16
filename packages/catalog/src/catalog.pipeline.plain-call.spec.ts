@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isWorkflowCallMode,
+  isWorkflowNode,
+  validateWorkflow,
   WORKFLOW_CALL_MODES,
   type WorkflowCallNode,
   type WorkflowGraph,
@@ -8,9 +11,6 @@ import {
   type WorkflowSinkNode,
   type WorkflowSourceNode,
   type WorkflowTransformNode,
-  isWorkflowCallMode,
-  isWorkflowNode,
-  validateWorkflow,
   workflowCallMode,
   workflowGraphHash,
 } from './catalog.pipeline';

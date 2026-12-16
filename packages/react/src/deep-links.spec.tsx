@@ -48,9 +48,9 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { installCodeSurfaceDom } from '../../../test/jsdom-code-surface';
+import { CatalogProvider, type CatalogTransport } from './context';
 import { DashboardBoard } from './DashboardBoard';
 import { QueryConsole } from './QueryConsole';
-import { CatalogProvider, type CatalogTransport } from './context';
 import { codeEditorText } from './ui/code-editor';
 
 declare global {

@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import {
+  applyReusableNode,
+  describeVersionPin,
+  isReusableNodeBody,
+  isWorkflowNode,
   NODE_KIND_IS_REUSABLE,
+  nodeKindIsReusable,
   REUSABLE_NODE_KINDS,
   type ReusableNodeBody,
+  reusableNodeBodyOf,
+  validateWorkflow,
   WORKFLOW_NODE_KINDS,
   type WorkflowGraph,
   type WorkflowNode,
   type WorkflowSinkNode,
   type WorkflowSourceNode,
   type WorkflowTransformNode,
-  applyReusableNode,
-  describeVersionPin,
-  isReusableNodeBody,
-  isWorkflowNode,
-  nodeKindIsReusable,
-  reusableNodeBodyOf,
-  validateWorkflow,
   workflowGraphHash,
 } from './catalog.pipeline';
 

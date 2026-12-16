@@ -34,8 +34,8 @@ import {
   type CatalogTraceStore,
   type CatalogWorkspaceStore,
   type DashboardCard,
-  type SaveQueryInput,
   isCatalogTraceOutcome,
+  type SaveQueryInput,
   supportsSavedQueryRevisions,
 } from './catalog.workspace';
 import {

@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
-import { AreaChart } from './bklit/area-chart.js';
 import { Area } from './bklit/area.js';
-import { BarChart } from './bklit/bar-chart.js';
+import { AreaChart } from './bklit/area-chart.js';
 import { Bar } from './bklit/bar.js';
+import { BarChart } from './bklit/bar-chart.js';
 import { Grid } from './bklit/grid.js';
-import { LineChart } from './bklit/line-chart.js';
 import { Line } from './bklit/line.js';
+import { LineChart } from './bklit/line-chart.js';
 import { ChartTooltip } from './bklit/tooltip/index.js';
 import { XAxis } from './bklit/x-axis.js';
 import { CssBarChart, looksLikeTimeSeries } from './css.js';

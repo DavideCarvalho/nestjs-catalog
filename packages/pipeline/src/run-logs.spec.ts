@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LOG_LINE_CHARS, capLines, redactLines, redactSecrets, safeLogLines } from './run-logs';
+import { capLines, LOG_LINE_CHARS, redactLines, redactSecrets, safeLogLines } from './run-logs';
 
 describe('redactSecrets', () => {
   // The literal thing `fetchHttp` throws. A credential-bearing URL that failed

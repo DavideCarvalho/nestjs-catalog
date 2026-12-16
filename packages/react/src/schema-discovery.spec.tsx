@@ -46,16 +46,16 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { installCodeSurfaceDom } from '../../../test/jsdom-code-surface';
-import { WorkflowCanvas } from './WorkflowCanvas';
 import { CatalogProvider, type CatalogTransport } from './context';
 import {
   type ConnectorSchemaDiscovery,
   type DiscoveredTypeDraft,
-  type SchemaDiscoveryBridge,
-  SchemaDiscoveryPanel,
   initialChoices,
   proposalFrom,
+  type SchemaDiscoveryBridge,
+  SchemaDiscoveryPanel,
 } from './schema-discovery';
+import { WorkflowCanvas } from './WorkflowCanvas';
 
 // The canvas opens a transform node's code, and the editor is a real code surface: it needs canvas
 // metrics, a firing ResizeObserver and constructable stylesheets, none of which jsdom has. Without

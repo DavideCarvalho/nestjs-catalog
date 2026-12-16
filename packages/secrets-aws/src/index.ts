@@ -17,8 +17,8 @@ export { CatalogKmsVaultError, CHECK_CLOUDTRAIL, isPermanentKmsFailure } from '.
 export {
   type CatalogKmsClient,
   decryptDataKey,
-  generateDataKey,
   type GeneratedDataKey,
+  generateDataKey,
 } from './kms.client';
 export { KmsCatalogSecretVault } from './kms.vault';
 export {
@@ -28,4 +28,4 @@ export {
   DEFAULT_DATA_KEY_CACHE_TTL_MS,
   DEFAULT_VAULT_NAME,
 } from './options';
-export { CatalogAwsSecretsModule, type CatalogAwsSecretsAsyncOptions } from './secrets.module';
+export { type CatalogAwsSecretsAsyncOptions, CatalogAwsSecretsModule } from './secrets.module';

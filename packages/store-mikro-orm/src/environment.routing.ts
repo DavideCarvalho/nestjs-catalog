@@ -65,9 +65,9 @@ import type {
   DashboardCard,
   DashboardSummary,
   EnvironmentStampedAuditEvent,
-  SaveQueryInput,
   SavedQuery,
   SavedQuerySummary,
+  SaveQueryInput,
   SnapshotRef,
   StoredLoadExpectation,
   TransformMode,
@@ -75,7 +75,6 @@ import type {
 import {
   CatalogRegistry,
   type CatalogRevision,
-  UnresolvedEnvironmentError,
   isQueryStore,
   isStreamingQueryStore,
   stampEnvironment,
@@ -88,6 +87,7 @@ import {
   supportsWorkflowReleases,
   supportsWorkflowStages,
   supportsWorkflows,
+  UnresolvedEnvironmentError,
 } from '@dudousxd/nestjs-catalog';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import type { CatalogEnvironmentBundle } from './environment.bundle';

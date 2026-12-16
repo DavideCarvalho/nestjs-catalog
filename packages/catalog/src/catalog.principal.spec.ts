@@ -2,8 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   type CatalogPrincipal,
   type CatalogScope,
-  PRINCIPAL_ACTOR_SEPARATOR,
-  StaticKeyPrincipalResolver,
   composePrincipalId,
   delegatePrincipal,
   expandScopes,
@@ -11,8 +9,10 @@ import {
   mayRead,
   maySeeClassification,
   mayWrite,
+  PRINCIPAL_ACTOR_SEPARATOR,
   parsePrincipalId,
   readableObjectPage,
+  StaticKeyPrincipalResolver,
 } from './catalog.principal';
 import type { CatalogObjectPage } from './catalog.types';
 

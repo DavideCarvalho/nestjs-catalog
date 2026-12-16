@@ -27,10 +27,10 @@ import { CircleCheck, Clock, Loader2, Play, TriangleAlert, Undo2, Upload } from 
 import { useState } from 'react';
 import { cn } from '../cn.js';
 import {
-  type ScheduledWorkflow,
-  type WorkflowRunOptions,
   catalogQueryKeys,
+  type ScheduledWorkflow,
   useCatalogClient,
+  type WorkflowRunOptions,
 } from '../context.js';
 import { Button } from '../ui/button.js';
 import { ConfirmDialog } from '../ui/dialog.js';

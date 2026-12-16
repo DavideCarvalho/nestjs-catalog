@@ -19,8 +19,8 @@ import {
   generateChartSkeletonData,
 } from './generate-chart-skeleton-data.js';
 import { Grid } from './grid.js';
-import { LineChart } from './line-chart.js';
 import { Line } from './line.js';
+import { LineChart } from './line-chart.js';
 
 const LOADING_DATA_KEY = DEFAULT_SKELETON_DATA_KEY;
 const DEFAULT_LOADING_STROKE = 'var(--foreground)';

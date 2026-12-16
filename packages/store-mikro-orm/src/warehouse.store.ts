@@ -1,22 +1,14 @@
-import {
-  CATALOG_FILTER_OPERATORS,
-  CATALOG_PROVENANCE_COLUMNS,
-  assertNoColumnCollisions,
-  emitCatalog,
-} from '@dudousxd/nestjs-catalog';
-import type {
-  CatalogQueryRelation,
-  CatalogQueryRequest,
-  CatalogQueryResult,
-  CatalogQueryStore,
-  CatalogQueryStreamRequest,
-} from '@dudousxd/nestjs-catalog';
 import type {
   CarryForwardResult,
   CatalogFilteringReadStore,
   CatalogMergeStore,
   CatalogObjectTypeDef,
   CatalogPropertyDef,
+  CatalogQueryRelation,
+  CatalogQueryRequest,
+  CatalogQueryResult,
+  CatalogQueryStore,
+  CatalogQueryStreamRequest,
   CatalogReadQuery,
   CatalogReadResult,
   CatalogResolvedFilter,
@@ -30,29 +22,35 @@ import type {
   SnapshotRef,
   SnapshotStreamOptions,
 } from '@dudousxd/nestjs-catalog';
+import {
+  assertNoColumnCollisions,
+  CATALOG_FILTER_OPERATORS,
+  CATALOG_PROVENANCE_COLUMNS,
+  emitCatalog,
+} from '@dudousxd/nestjs-catalog';
+import type { FilterQuery, Transaction } from '@mikro-orm/core';
 // From `@mikro-orm/sql`, which is where `@mikro-orm/mysql` and
 // `@mikro-orm/postgresql` both re-export it from — the *same* `SqlEntityManager`
 // class, not two structurally similar ones. This import used to name the MySQL
 // package, and that single line was the whole of what bound this file to one
 // engine at the type level.
 import { LockMode } from '@mikro-orm/core';
-import type { FilterQuery, Transaction } from '@mikro-orm/core';
 import type { EntityManager } from '@mikro-orm/sql';
 import { BadRequestException, Inject, Injectable, Logger } from '@nestjs/common';
 import { CATALOG_STORE_ENTITY_MANAGER } from './context';
 import { type CatalogSqlDialect, MYSQL_DIALECT, POSTGRES_DIALECT } from './dialect';
 import { SnapshotRow } from './entities/governance';
-import { ObjectTypeRow, PropertyRow } from './entities/model';
+import { ObjectTypeRow } from './entities/model';
 import {
   BATCH_COLUMN,
   LOADED_AT_COLUMN,
+  outputAlias,
   PRINCIPAL_COLUMN,
+  physicalColumn,
   ROW_COLUMN,
   SNAPSHOT_BATCH_INDEX,
   SNAPSHOT_COLUMN,
   SNAPSHOT_ROW_INDEX,
-  outputAlias,
-  physicalColumn,
   tableFor,
 } from './identifiers';
 import { refreshView, relationsFor, runReadOnlyQuery, streamReadOnlyQuery } from './query';

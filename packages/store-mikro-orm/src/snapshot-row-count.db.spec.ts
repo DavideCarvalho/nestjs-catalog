@@ -3,7 +3,7 @@ import type { StartedMySqlContainer } from '@testcontainers/mysql';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { type CatalogDatabase, openCatalogDatabase, startMySql } from '../test/mysql-harness';
 import { SnapshotRow } from './entities/governance';
-import { SNAPSHOT_COLUMN, ident, tableFor } from './identifiers';
+import { ident, SNAPSHOT_COLUMN, tableFor } from './identifiers';
 
 /**
  * Where a snapshot's `rowCount` comes from, and how often it is paid for.

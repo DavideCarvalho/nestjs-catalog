@@ -20,12 +20,12 @@ import {
   ConnectionCheckResult,
   type ConnectionDraft,
   ConnectionKindFields,
-  type UpdateDraft,
   connectionConfigFor,
   connectionDraftFrom,
   connectionIsIncomplete,
   configString as text,
   toConnectableKind,
+  type UpdateDraft,
 } from './connection-form.js';
 import {
   type ConnectionInput,

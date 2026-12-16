@@ -1,4 +1,3 @@
-import { codeEditorText } from '@dudousxd/nestjs-catalog-react';
 // @vitest-environment jsdom
 //
 // The docblock below must stay attached to the FIRST import in source order, and that import must
@@ -33,6 +32,7 @@ import { codeEditorText } from '@dudousxd/nestjs-catalog-react';
  * they throw rather than fail. `toHaveProperty` is the equivalent that works.
  */
 import type { CatalogSearchResponse, Dashboard, SavedQuery } from '@dudousxd/nestjs-catalog/client';
+import { codeEditorText } from '@dudousxd/nestjs-catalog-react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';

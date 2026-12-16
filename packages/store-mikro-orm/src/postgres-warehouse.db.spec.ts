@@ -7,8 +7,8 @@ import {
   describeCatalogStoreContract,
 } from '../../../test/catalog-store-contract';
 import {
-  type PostgresCatalogDatabase,
   openPostgresCatalogDatabase,
+  type PostgresCatalogDatabase,
   startPostgres,
 } from '../test/postgres-harness';
 

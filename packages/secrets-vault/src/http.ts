@@ -1,4 +1,4 @@
-import { VaultTransitError, classifyStatus } from './errors';
+import { classifyStatus, VaultTransitError } from './errors';
 
 /**
  * The HTTP boundary, and the reason this package has no HTTP client in it.

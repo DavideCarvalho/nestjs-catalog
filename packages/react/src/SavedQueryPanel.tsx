@@ -1,4 +1,4 @@
-import type { SaveQueryInput, SavedQuery } from '@dudousxd/nestjs-catalog/client';
+import type { SavedQuery, SaveQueryInput } from '@dudousxd/nestjs-catalog/client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bookmark, Download, History, Timer, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';

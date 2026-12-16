@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  REDACTED_SECRET,
   carriesUrlPassword,
+  REDACTED_SECRET,
   redactConfigSecrets,
   restoreRedactedSecrets,
 } from './config-secrets';

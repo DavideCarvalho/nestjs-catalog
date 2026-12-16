@@ -14,11 +14,11 @@ import { useEffect, useRef, useState } from 'react';
 import type { ChartPhase } from './chart-phase.js';
 import { LINE_LOADING_PULSE_EASE } from './line-loading-timing.js';
 import {
-  type YDomain,
   domainsEqual,
   isYDomainTweenPhase,
   resolveAnimatedYDestinationDomains,
   shouldTweenYDomain,
+  type YDomain,
 } from './y-domain-utils.js';
 
 function lerpDomain(from: YDomain, to: YDomain, progress: number): YDomain {

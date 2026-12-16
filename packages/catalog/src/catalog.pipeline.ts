@@ -5407,7 +5407,7 @@ export interface CallableWorkflowRef {
  * nothing on the axis contributes nothing, because silence is not a claim.
  */
 export interface CallableWorkflowDisagreement {
-  axis: 'group' | 'origin' | 'requires';
+  axis: 'group' | 'origin' | 'requires' | 'onError';
   values: string[];
 }
 

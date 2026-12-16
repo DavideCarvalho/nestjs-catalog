@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isWorkflowEdge,
+  isWorkflowNode,
+  validateWorkflow,
   type WorkflowEdge,
   type WorkflowGraph,
   type WorkflowIfNode,
@@ -9,9 +12,6 @@ import {
   type WorkflowSinkNode,
   type WorkflowSourceNode,
   type WorkflowTransformNode,
-  isWorkflowEdge,
-  isWorkflowNode,
-  validateWorkflow,
   workflowGraphHash,
   workflowNodeRuns,
   workflowRunOrder,

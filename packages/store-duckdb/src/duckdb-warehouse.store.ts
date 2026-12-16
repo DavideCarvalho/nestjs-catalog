@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type {
   CarryForwardResult,
-  CatalogFilterOperator,
   CatalogFilteringReadStore,
+  CatalogFilterOperator,
   CatalogMergeStore,
   CatalogObjectTypeDef,
   CatalogPropertyDef,
@@ -17,10 +17,10 @@ import type {
   SnapshotStreamOptions,
 } from '@dudousxd/nestjs-catalog';
 import {
-  CATALOG_FILTER_OPERATORS,
-  CATALOG_PROVENANCE_COLUMNS,
   assertNoColumnCollisions,
   assertSafeIdentifier,
+  CATALOG_FILTER_OPERATORS,
+  CATALOG_PROVENANCE_COLUMNS,
   emitCatalog,
   outputAlias,
   physicalColumn,
@@ -31,20 +31,20 @@ import { type DuckDbConnection, openDuckDb, quoteLiteral } from './duckdb';
 import { predicateFor } from './filters';
 import {
   BATCH_COLUMN,
+  batchKey,
   CARRY_FORWARD_BATCH,
+  carryForwardKey,
+  ident,
   LOADED_AT_COLUMN,
   PRINCIPAL_COLUMN,
   ROW_COLUMN,
   SNAPSHOT_COLUMN,
-  batchKey,
-  carryForwardKey,
-  ident,
   snapshotPrefix,
 } from './identifiers';
-import { type ObjectStore, isS3Root, localObjectStore } from './object-store';
+import { isS3Root, localObjectStore, type ObjectStore } from './object-store';
 import { CATALOG_DUCKDB_OPTIONS, type CatalogDuckDbStoreOptions } from './options';
 import { s3ObjectStore } from './s3-object-store';
-import { SNAPSHOT_LIST_LIMIT, type SnapshotCatalog, objectSnapshotCatalog } from './snapshots';
+import { objectSnapshotCatalog, SNAPSHOT_LIST_LIMIT, type SnapshotCatalog } from './snapshots';
 
 /**
  * Provenance and flag at once, kept in the snapshot record's labels rather than as a column,

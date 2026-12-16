@@ -1,4 +1,5 @@
 import {
+  type _Error,
   CreateBucketCommand,
   DeleteObjectsCommand,
   GetObjectCommand,
@@ -6,7 +7,6 @@ import {
   PutObjectCommand,
   S3Client,
   S3ServiceException,
-  type _Error,
 } from '@aws-sdk/client-s3';
 import type { ObjectStore } from './object-store';
 import type { DuckDbS3Options } from './options';

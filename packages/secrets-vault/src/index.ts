@@ -19,10 +19,10 @@ export {
 } from './errors';
 export {
   isRecord,
-  VaultHttp,
   type VaultFetch,
   type VaultFetchInit,
   type VaultFetchResponse,
+  VaultHttp,
   type VaultHttpOptions,
 } from './http';
 export {

@@ -1,6 +1,6 @@
 export {
-  ClickHouseWarehouseStore,
   type ClickHouseStoreCapabilities,
+  ClickHouseWarehouseStore,
 } from './clickhouse-warehouse.store';
 export {
   clickHouseType,
@@ -21,12 +21,12 @@ export {
   ident,
   LOADED_AT_COLUMN,
   outputAlias,
-  physicalColumn,
   PRINCIPAL_COLUMN,
+  physicalColumn,
   RESERVED_COLUMNS,
   ROW_COLUMN,
-  shadowViewFor,
   SNAPSHOT_COLUMN,
+  shadowViewFor,
   stageFor,
   tableFor,
   toPhysicalName,
@@ -47,10 +47,10 @@ export {
 } from './query';
 export {
   CATALOG_SNAPSHOT_LIST_LIMIT,
-  catalogClickHouseManagedTables,
   CURRENT_TABLE,
+  catalogClickHouseManagedTables,
   ensureCatalogClickHouseSchema,
-  type SnapshotRecord,
   SNAPSHOT_TABLE,
+  type SnapshotRecord,
 } from './snapshots';
 export { CatalogClickHouseStoreModule } from './store.module';

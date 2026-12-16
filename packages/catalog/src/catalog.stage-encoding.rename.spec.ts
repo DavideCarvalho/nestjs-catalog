@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
-  type StageRenamePlan,
   decodeStageRows,
   encodeStageRows,
   isColumnarStageBatch,
   renameStagePayload,
+  type StageRenamePlan,
 } from './catalog.stage-encoding';
 
 /**

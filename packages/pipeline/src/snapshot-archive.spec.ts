@@ -428,7 +428,7 @@ describe('archiveSnapshot', () => {
     const tampering: ArchiveStore = {
       open: (at) => backing.open(at),
       put: (at, bytes) => backing.put(at, bytes),
-      async read(at) {
+      async read(_at) {
         const other = archivePathFor('prov-tamper', type.name, 'snap-10-other');
         await archiveSnapshot({
           type,
@@ -521,7 +521,7 @@ describe('archiveSnapshot', () => {
     const tampering: ArchiveStore = {
       open: (at) => backing.open(at),
       put: (at, bytes) => backing.put(at, bytes),
-      async read(at) {
+      async read(_at) {
         // Serve the bytes of a *different* archive of the same shape and size:
         // one row, one string column, one value. Same count, different value.
         const other = archivePathFor('tamper', type.name, 'snap-5-other');

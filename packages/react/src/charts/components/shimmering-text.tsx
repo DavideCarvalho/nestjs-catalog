@@ -9,7 +9,7 @@
  * `cn`, which is the same function. Nothing else is modified, so re-syncing
  * with upstream stays a diff rather than a merge.
  */
-import { type Variants, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion, type Variants } from 'motion/react';
 import { type ComponentProps, useCallback } from 'react';
 import { cn } from '../../cn.js';
 

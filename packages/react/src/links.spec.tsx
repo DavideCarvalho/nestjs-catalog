@@ -34,8 +34,8 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CatalogManager } from './CatalogManager';
-import { FlowView } from './FlowView';
 import { CatalogProvider, type CatalogTransport } from './context';
+import { FlowView } from './FlowView';
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean;

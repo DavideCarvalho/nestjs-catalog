@@ -40,8 +40,8 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { installCodeSurfaceDom } from '../../../test/jsdom-code-surface';
-import { WorkflowCanvas } from './WorkflowCanvas';
 import { CatalogProvider, type CatalogTransport } from './context';
+import { WorkflowCanvas } from './WorkflowCanvas';
 
 // The canvas can open a transform's code, and the editor is a real code surface — canvas metrics,
 // a firing ResizeObserver, constructable stylesheets. Without the shim React throws

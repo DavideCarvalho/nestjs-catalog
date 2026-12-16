@@ -29,8 +29,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CatalogManager } from './CatalogManager';
-import { LoadExpectationSection } from './LoadExpectationSection';
 import { CatalogProvider, type CatalogTransport, type ResolvedLoadExpectation } from './context';
+import { LoadExpectationSection } from './LoadExpectationSection';
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean;

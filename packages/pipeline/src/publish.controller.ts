@@ -11,7 +11,7 @@ import {
   type Type,
   UseGuards,
 } from '@nestjs/common';
-import { PublishService, type PublishedType } from './publish.service';
+import { type PublishedType, PublishService } from './publish.service';
 import { requirePrincipal } from './write-grants';
 
 /**

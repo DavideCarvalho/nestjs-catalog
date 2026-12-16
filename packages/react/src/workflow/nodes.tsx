@@ -18,15 +18,15 @@ import {
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
+  createContext,
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
-  createContext,
   useContext,
 } from 'react';
 import { cn } from '../cn.js';
 import { Tooltip } from '../ui/tooltip.js';
-import { NODE_WIDTH, type WorkflowFlowNode, type WorkflowNodeData, describeDrop } from './graph.js';
+import { describeDrop, NODE_WIDTH, type WorkflowFlowNode, type WorkflowNodeData } from './graph.js';
 import type { WorkflowNodeKind } from './model.js';
 import type { WiringHandleType, WorkflowWiring } from './wiring.js';
 

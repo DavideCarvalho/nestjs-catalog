@@ -1,8 +1,8 @@
 import { subscribe, unsubscribe } from 'node:diagnostics_channel';
 import {
   CATALOG_EVENTS,
-  UNATTRIBUTED_PRINCIPAL_ID,
   channelNameFor,
+  UNATTRIBUTED_PRINCIPAL_ID,
 } from '@dudousxd/nestjs-catalog';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SnapshotRow } from './entities/governance';
