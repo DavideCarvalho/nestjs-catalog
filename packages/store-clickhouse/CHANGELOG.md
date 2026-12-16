@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-catalog-store-clickhouse
 
+## 1.0.0
+
+### Major Changes
+
+- [#278](https://github.com/DavideCarvalho/nestjs-catalog/pull/278) [`06a66ef`](https://github.com/DavideCarvalho/nestjs-catalog/commit/06a66ef1970bae626701166e9fe802deaec65dc1) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Refresh dependencies to their latest versions and promote every package still at 0.x to 1.0.0.
+
 ## 0.5.0
 
 ### Minor Changes
