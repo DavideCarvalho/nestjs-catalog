@@ -197,10 +197,10 @@ importers:
         version: link:../store-mikro-orm
       '@dudousxd/nestjs-durable':
         specifier: ^0.70.2
-        version: 0.70.2(@dudousxd/nestjs-durable-core@0.108.0(cron-parser@5.10.7)(reflect-metadata@0.2.2)(zod@4.6.7))(@nestjs/common@12.7.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.0)(reflect-metadata@0.2.2)(zod@4.6.7)
+        version: 0.70.2(@dudousxd/nestjs-durable-core@1.3.0(cron-parser@5.10.7)(reflect-metadata@0.2.2)(zod@4.6.7))(@nestjs/common@12.7.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.0)(reflect-metadata@0.2.2)(zod@4.6.7)
       '@dudousxd/nestjs-durable-core':
-        specifier: ^0.108.0
-        version: 0.108.0(cron-parser@5.10.7)(reflect-metadata@0.2.2)(zod@4.6.7)
+        specifier: ^1.0.0
+        version: 1.3.0(cron-parser@5.10.7)(reflect-metadata@0.2.2)(zod@4.6.7)
       '@mikro-orm/core':
         specifier: ^7.2.14
         version: 7.2.14(dataloader@2.2.3)
@@ -896,8 +896,8 @@ packages:
       reflect-metadata:
         optional: true
 
-  '@dudousxd/nestjs-durable-core@0.108.0':
-    resolution: {integrity: sha512-kHmaF5Ys5kmXUxYmREYglyOBpd0m7sb79FBs7GRolP71aOc2WvWkJD6QWyuYu222UfXMP3LXahsGHYRxEm6UEw==}
+  '@dudousxd/nestjs-durable-core@1.3.0':
+    resolution: {integrity: sha512-fcmsAY93ytTY2ksVtCeEZwPJji5oCiaVgxrx7x4qr8Fb2tfAXyB+1D1B5FQw6jvWtZ7Vkw966jATy4XvuxBM/g==}
     engines: {node: '>=24'}
     peerDependencies:
       cron-parser: ^4.0.0 || ^5.0.0
@@ -5251,16 +5251,16 @@ snapshots:
       '@nestjs/core': 12.7.0(@nestjs/common@12.7.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       reflect-metadata: 0.2.2
 
-  '@dudousxd/nestjs-durable-core@0.108.0(cron-parser@5.10.7)(reflect-metadata@0.2.2)(zod@4.6.7)':
+  '@dudousxd/nestjs-durable-core@1.3.0(cron-parser@5.10.7)(reflect-metadata@0.2.2)(zod@4.6.7)':
     dependencies:
       reflect-metadata: 0.2.2
       zod: 4.6.7
     optionalDependencies:
       cron-parser: 5.10.7
 
-  '@dudousxd/nestjs-durable@0.70.2(@dudousxd/nestjs-durable-core@0.108.0(cron-parser@5.10.7)(reflect-metadata@0.2.2)(zod@4.6.7))(@nestjs/common@12.7.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.0)(reflect-metadata@0.2.2)(zod@4.6.7)':
+  '@dudousxd/nestjs-durable@0.70.2(@dudousxd/nestjs-durable-core@1.3.0(cron-parser@5.10.7)(reflect-metadata@0.2.2)(zod@4.6.7))(@nestjs/common@12.7.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.7.0)(reflect-metadata@0.2.2)(zod@4.6.7)':
     dependencies:
-      '@dudousxd/nestjs-durable-core': 0.108.0(cron-parser@5.10.7)(reflect-metadata@0.2.2)(zod@4.6.7)
+      '@dudousxd/nestjs-durable-core': 1.3.0(cron-parser@5.10.7)(reflect-metadata@0.2.2)(zod@4.6.7)
       '@nestjs/common': 12.7.0(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@nestjs/core': 12.7.0(@nestjs/common@12.7.0(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.7.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       reflect-metadata: 0.2.2
