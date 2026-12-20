@@ -50,7 +50,7 @@
     "@nestjs/common": "^12.7.0",
     "@types/node": "26.6.12",
     "cron-parser": "5.10.7",
-    "hyparquet": "1.35.1",
+    "hyparquet": "1.35.2",
     "hyparquet-writer": "0.18.9",
     "typescript": "7.0.2",
     "xlsx": "npm:@e965/xlsx@0.20.3"
