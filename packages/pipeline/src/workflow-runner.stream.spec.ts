@@ -241,12 +241,13 @@ function transcript(run: ConnectorRun): string {
 }
 
 describe('a per-record transform node', () => {
-  it('writes its first batch after reading one input stage, not all of them', async () => {
-    // The claim in one line. The batch path cannot produce this, because
-    // `readInputs` has to finish before the transform is called at all.
+  it('writes its first batch one input stage ahead, not after all of them', async () => {
+    // The claim in one line: the stage being worked on, plus the one read ahead
+    // of it. The batch path cannot produce this, because `readInputs` has to
+    // finish before the transform is called at all.
     const { observed } = await runGraph('record');
 
-    expect(observed.readAtFirstWrite).toBe(1);
+    expect(observed.readAtFirstWrite).toBe(2);
   });
 
   it('calls the code once per record rather than once with everything', async () => {
