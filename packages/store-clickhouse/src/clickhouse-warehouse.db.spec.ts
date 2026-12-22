@@ -112,6 +112,45 @@ describe('ClickHouseWarehouseStore', () => {
     expect(store.capabilities.transactional).toBe(false);
   });
 
+  it('drops every batch of a snapshot, and counts a load before its commit', async () => {
+    // Several partitions go in one statement, the carried one (batch -1) among
+    // them. What a server has to answer is that all of them really went.
+    const type = contractType('ClickHouseManyBatches');
+    await store.ensureType(type);
+    const load = async (snapshotId: string, batches: number) => {
+      for (let batch = 1; batch <= batches; batch += 1) {
+        await store.write(type, [contractRow(`${snapshotId}-${batch}`, 'part', batch)], {
+          snapshotId,
+          principalId: 'svc-contract',
+          batch,
+        });
+      }
+    };
+    await load('first', 3);
+    expect((await store.findSnapshot(type, 'first'))?.rowCount).toBe(3);
+    await store.write(type, [contractRow('first-2', 'part', 2)], {
+      snapshotId: 'first',
+      principalId: 'svc-contract',
+      batch: 2,
+    });
+    expect((await store.commit(type, 'first')).rowCount).toBe(3);
+
+    await load('second', 2);
+    await store.carryForward(type, 'second', { principalId: 'svc-contract' });
+    expect((await store.commit(type, 'second')).rowCount).toBe(5);
+
+    await store.commit(type, 'first');
+    await store.dropSnapshot(type, 'second');
+    const left = await client.query({
+      query:
+        'SELECT count() AS total FROM `obj_clickhousemanybatches` WHERE `_snapshot_id` = {s:String}',
+      query_params: { s: 'second' },
+      format: 'JSONEachRow',
+    });
+    expect(await left.json()).toEqual([{ total: '0' }]);
+    expect((await store.findSnapshot(type, 'second'))?.rowCount).toBe(5);
+  });
+
   it('refuses an object table it did not shape', async () => {
     // The class of mistake with no other symptom. Pointed at a
     // `ReplacingMergeTree` the writes succeed and background merges quietly

@@ -130,6 +130,9 @@ const PRUNE_SCAN_LIMIT = 1000;
 
 /** What the physical layout must be for anything below to mean what it says. */
 const REQUIRED_ENGINE = 'MergeTree';
+/** Enough to make a drop a handful of requests, few enough to keep the statement small. */
+const DROP_PARTITIONS_PER_STATEMENT = 200;
+
 const REQUIRED_PARTITION_KEY = `${SNAPSHOT_COLUMN}, ${BATCH_COLUMN}`;
 const REQUIRED_SORTING_KEY = `${BATCH_COLUMN}, ${ROW_COLUMN}`;
 
@@ -422,6 +425,10 @@ export class ClickHouseWarehouseStore
     }
 
     const now = new Date().toISOString();
+    // Resolved once per batch: the name is a function of the property, not of the row.
+    const columns = properties.map(
+      (property) => [property.name, physicalColumn(property.name), property.type] as const,
+    );
     const values = rows.map((row, index) => {
       const record: Record<string, unknown> = {
         [SNAPSHOT_COLUMN]: options.snapshotId,
@@ -434,9 +441,7 @@ export class ClickHouseWarehouseStore
         // rows between pages.
         [ROW_COLUMN]: index,
       };
-      for (const property of properties) {
-        record[physicalColumn(property.name)] = coerce(row[property.name], property.type);
-      }
+      for (const [name, column, kind] of columns) record[column] = coerce(row[name], kind);
       return record;
     });
 
@@ -460,13 +465,12 @@ export class ClickHouseWarehouseStore
       query: `ALTER TABLE ${ident(table)} REPLACE PARTITION tuple({s:String}, {b:Int32}) FROM ${ident(stage)}`,
       query_params: { s: options.snapshotId, b: batch },
     });
-    await this.dropPartition(stage, options.snapshotId, batch);
-
-    // Counted, not accumulated: a replaced batch must not be added twice, and
-    // the table is the only thing that knows what actually survived.
-    const total = await this.countSnapshot(table, options.snapshotId);
-
-    const existing = await findSnapshot(this.client, type.name, options.snapshotId);
+    // Neither depends on the other, and both have to have worked before the
+    // record is touched.
+    const [existing] = await Promise.all([
+      findSnapshot(this.client, type.name, options.snapshotId),
+      this.dropPartition(stage, options.snapshotId, batch),
+    ]);
     const record: SnapshotRecord = existing ?? {
       typeName: type.name,
       snapshotId: options.snapshotId,
@@ -488,14 +492,27 @@ export class ClickHouseWarehouseStore
     // snapshot that may already be committed and serving, and `commit` refuses
     // on the mark, so the only way past this point is to run the carry-forward
     // again. Which is exactly what a retry does anyway.
-    if (record.labels?.[CARRIED_FROM_LABEL] !== undefined) {
+    const staleMerge =
+      record.labels?.[CARRIED_FROM_LABEL] !== undefined &&
+      record.labels[CARRY_FORWARD_STALE_LABEL] === undefined;
+    if (staleMerge) {
       record.labels = {
         ...record.labels,
         [CARRY_FORWARD_STALE_LABEL]: 'true',
       };
     }
-    record.rowCount = total;
-    await putSnapshot(this.client, record);
+
+    // No row count for a snapshot still loading: `commit` counts what it is
+    // about to publish and the listing methods count what they report, so a
+    // number kept here would be a count and a record write per batch that
+    // nothing reads. See {@link withLiveCounts}. A committed snapshot is the
+    // exception — its stored count IS what readers are told — so a batch landing
+    // in one is counted from the table, which a re-sent batch cannot skew.
+    const counted = record.committed && !record.droppedAt;
+    if (counted) record.rowCount = await this.countSnapshot(table, options.snapshotId);
+    // Only when the record would say something it does not say already. The
+    // second batch of an ordinary load has nothing to add to the first.
+    if (!existing || staleMerge || counted) await putSnapshot(this.client, record);
 
     emitCatalog('snapshot.written', {
       typeName: type.name,
@@ -757,6 +774,10 @@ export class ClickHouseWarehouseStore
       );
     }
 
+    // Counted here rather than read off the record, which holds a placeholder
+    // until this moment. Before the view moves, so a failed count leaves the
+    // previous snapshot serving.
+    record.rowCount = await this.countSnapshot(tableFor(type.name), snapshotId);
     await refreshView(this.client, type, snapshotId);
 
     record.committed = true;
@@ -779,7 +800,8 @@ export class ClickHouseWarehouseStore
    * A partition drop per batch, which is a metadata operation and a file
    * unlink. This is the only place the partition-per-batch layout costs
    * something rather than paying: a load of a thousand batches is a thousand
-   * `DROP PARTITION` statements. The batch numbers are read from the data
+   * partitions to unlink, sent {@link DROP_PARTITIONS_PER_STATEMENT} to a
+   * statement. The batch numbers are read from the data
    * rather than assumed to be contiguous, because a load that failed part-way
    * leaves gaps and a loop from 0 to N would stop at the first one.
    *
@@ -832,16 +854,12 @@ export class ClickHouseWarehouseStore
     // be paid for nothing.
     const held = record ? await this.countSnapshot(table, snapshotId) : 0;
 
-    for (const batch of await this.batchesIn(table, snapshotId)) {
-      await this.dropPartition(table, snapshotId, batch);
-    }
+    await this.dropPartitions(table, snapshotId, await this.batchesIn(table, snapshotId));
     // Debris from a run that died between staging a batch and swapping it in.
     // Harmless where it sits — nothing reads the staging table — but it holds
     // disk and it holds a partition, and this is the one moment we know for
     // certain nobody wants it.
-    for (const batch of await this.batchesIn(stage, snapshotId)) {
-      await this.dropPartition(stage, snapshotId, batch);
-    }
+    await this.dropPartitions(stage, snapshotId, await this.batchesIn(stage, snapshotId));
 
     if (record) {
       record.rowCount = held;
@@ -854,16 +872,16 @@ export class ClickHouseWarehouseStore
   /**
    * Every snapshot of a type, tombstones among them and marked as such.
    *
-   * The count on a live snapshot is the record's own, which this adapter keeps
-   * current on every write rather than deriving on demand; on a tombstone it is
-   * the number {@link dropSnapshot} took immediately before unlinking the
-   * partitions, and it is as final as a committed snapshot's. Neither is a
-   * fresh scan, so a tombstone cannot report a 27-million-row load as an empty
-   * one — which is what a recount would say about it.
+   * The count on a committed snapshot is the record's own, taken by `commit`;
+   * on a tombstone it is the number {@link dropSnapshot} took immediately before
+   * unlinking the partitions. Both are final and neither is a fresh scan, so a
+   * tombstone cannot report a 27-million-row load as an empty one — which is
+   * what a recount would say about it. Only a snapshot still loading is counted
+   * on demand — see {@link withLiveCounts}.
    */
   async listSnapshots(type: CatalogObjectTypeDef): Promise<SnapshotRef[]> {
     const records = await listSnapshots(this.client, type.name);
-    return records.map(toRef);
+    return (await this.withLiveCounts(type, records)).map(toRef);
   }
 
   /**
@@ -882,7 +900,7 @@ export class ClickHouseWarehouseStore
     limit = CATALOG_SNAPSHOT_LIST_LIMIT,
   ): Promise<SnapshotRef[]> {
     const records = await listSnapshotsWithRows(this.client, type.name, limit);
-    return records.map(toRef);
+    return (await this.withLiveCounts(type, records)).map(toRef);
   }
 
   /**
@@ -897,7 +915,9 @@ export class ClickHouseWarehouseStore
     snapshotId: string,
   ): Promise<SnapshotRef | undefined> {
     const record = await findSnapshot(this.client, type.name, snapshotId);
-    return record === undefined ? undefined : toRef(record);
+    if (record === undefined) return undefined;
+    const [counted] = await this.withLiveCounts(type, [record]);
+    return toRef(counted);
   }
 
   /**
@@ -1292,6 +1312,63 @@ export class ClickHouseWarehouseStore
       query: `ALTER TABLE ${ident(table)} DROP PARTITION tuple({s:String}, {b:Int32})`,
       query_params: { s: snapshotId, b: batch },
     });
+  }
+
+  /**
+   * The same drop for many batches, in as few statements as the engine allows.
+   *
+   * One `ALTER` takes a list of `DROP PARTITION` commands. Dropping a partition
+   * that is already gone is not an error, so a call that failed part-way is
+   * repaired by running it again, exactly as the statement-per-batch form was.
+   */
+  private async dropPartitions(
+    table: string,
+    snapshotId: string,
+    batches: readonly number[],
+  ): Promise<void> {
+    for (let start = 0; start < batches.length; start += DROP_PARTITIONS_PER_STATEMENT) {
+      const chunk = batches.slice(start, start + DROP_PARTITIONS_PER_STATEMENT);
+      const drops = chunk.map((batch) => `DROP PARTITION tuple({s:String}, ${Math.trunc(batch)})`);
+      await this.client.command({
+        query: `ALTER TABLE ${ident(table)} ${drops.join(', ')}`,
+        query_params: { s: snapshotId },
+      });
+    }
+  }
+
+  /**
+   * Snapshot records with the count filled in where the stored one is a
+   * placeholder: loads that are neither committed nor dropped.
+   *
+   * One statement for all of them, and none at all when nothing is loading,
+   * which is the ordinary state of a type. A snapshot holding no rows returns no
+   * group, so a miss is zero and never the stored number.
+   */
+  private async withLiveCounts(
+    type: CatalogObjectTypeDef,
+    records: SnapshotRecord[],
+  ): Promise<SnapshotRecord[]> {
+    const loading = records.filter((record) => !record.committed && !record.droppedAt);
+    if (loading.length === 0) return records;
+    const result = await this.client.query({
+      query: `SELECT ${ident(SNAPSHOT_COLUMN)} AS snapshot, count() AS total
+                FROM ${ident(tableFor(type.name))}
+               WHERE ${ident(SNAPSHOT_COLUMN)} IN {ids:Array(String)}
+               GROUP BY ${ident(SNAPSHOT_COLUMN)}`,
+      query_params: { ids: loading.map((record) => record.snapshotId) },
+      format: 'JSONEachRow',
+    });
+    const counts = new Map(
+      (await result.json<{ snapshot: string; total: string | number }>()).map((row) => [
+        row.snapshot,
+        Number(row.total),
+      ]),
+    );
+    return records.map((record) =>
+      record.committed || record.droppedAt
+        ? record
+        : { ...record, rowCount: counts.get(record.snapshotId) ?? 0 },
+    );
   }
 
   private async batchesIn(table: string, snapshotId: string): Promise<number[]> {
