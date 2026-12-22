@@ -270,6 +270,20 @@ export interface CatalogSqlDialect {
    * rides on the query itself.
    */
   statementTimeout(budgetMs: number): { preamble?: string; hint: string };
+
+  /** One statement inserting a whole batch, already coerced. Never called with no rows. */
+  insertRows(input: InsertRowsInput): { sql: string; values: unknown[] };
+}
+
+export interface InsertRowsInput {
+  table: string;
+  /** Every column written, the constant ones first. */
+  columns: string[];
+  /** Values that are the same on every row, matching the head of `columns`. */
+  constants: unknown[];
+  /** The remaining columns, with the type each was coerced to. */
+  properties: ReadonlyArray<readonly [column: string, type: ScalarType]>;
+  rows: unknown[][];
 }
 
 /** Values that are the same on every SQL engine this package speaks. */
@@ -403,6 +417,15 @@ export const MYSQL_DIALECT: CatalogSqlDialect = {
     return `INSERT INTO ${ident(table)} (id, fingerprint, applied_at)
      VALUES ('catalog', ?, NOW())
      ON DUPLICATE KEY UPDATE fingerprint = VALUES(fingerprint), applied_at = VALUES(applied_at)`;
+  },
+
+  insertRows({ table, columns, constants, rows }) {
+    const { ident } = MYSQL_DIALECT;
+    const tuple = `(${columns.map(() => '?').join(',')})`;
+    return {
+      sql: `INSERT INTO ${ident(table)} (${columns.map(ident).join(',')}) VALUES ${rows.map(() => tuple).join(',')}`,
+      values: rows.flatMap((row) => [...constants, ...row]),
+    };
   },
 
   statementTimeout(budgetMs: number): { preamble?: string; hint: string } {
@@ -619,6 +642,29 @@ export const POSTGRES_DIALECT: CatalogSqlDialect = {
     return `INSERT INTO ${ident(table)} (id, fingerprint, applied_at)
      VALUES ('catalog', ?, NOW())
      ON CONFLICT (id) DO UPDATE SET fingerprint = EXCLUDED.fingerprint, applied_at = EXCLUDED.applied_at`;
+  },
+
+  // One JSON document instead of a literal per value: planning thousands of
+  // literals is about a third of what a `VALUES` insert costs here. The rows
+  // arrive in document order, so `_row` numbers them as `VALUES` did.
+  insertRows({ table, columns, constants, properties, rows }) {
+    const { ident, columnType } = POSTGRES_DIALECT;
+    // A `json` value was already serialised by `coerce`; read as text and cast,
+    // or the document would hold a JSON string rather than the JSON in it.
+    const typed = properties.map(
+      ([column, type]) => `${ident(column)} ${type === 'json' ? 'TEXT' : columnType(type)}`,
+    );
+    const selected = properties.map(([column, type]) =>
+      type === 'json' ? `${ident(column)}::jsonb` : ident(column),
+    );
+    const names = properties.map(([column]) => column);
+    const document = rows.map((row) =>
+      Object.fromEntries(row.map((value, index) => [names[index], value])),
+    );
+    return {
+      sql: `INSERT INTO ${ident(table)} (${columns.map(ident).join(',')}) SELECT ${[...constants.map(() => '?'), ...selected].join(',')} FROM json_to_recordset(?::json) AS batch(${typed.join(',')})`,
+      values: [...constants, JSON.stringify(document)],
+    };
   },
 
   statementTimeout(budgetMs: number): { preamble?: string; hint: string } {

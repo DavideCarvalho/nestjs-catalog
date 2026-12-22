@@ -456,14 +456,18 @@ export class MikroOrmWarehouseStore
     ];
 
     const now = new Date();
-    const values: unknown[] = [];
-    const placeholders = rows.map((row) => {
-      values.push(options.snapshotId, options.principalId, now, batch);
-      for (const property of properties) {
-        values.push(this.dialect.coerce(row[property.name], property.type));
-      }
-      return `(${columns.map(() => '?').join(',')})`;
-    });
+    const insert =
+      rows.length === 0
+        ? undefined
+        : this.dialect.insertRows({
+            table,
+            columns,
+            constants: [options.snapshotId, options.principalId, now, batch],
+            properties: properties.map((p) => [physicalColumn(p.name), p.type] as const),
+            rows: rows.map((row) =>
+              properties.map((p) => this.dialect.coerce(row[p.name], p.type)),
+            ),
+          });
 
     // Replace, not append. This is what makes a retried batch idempotent.
     //
@@ -483,14 +487,7 @@ export class MikroOrmWarehouseStore
       );
     // Skipped only because MySQL has no syntax for inserting no tuples. Nothing
     // downstream of here treats the two cases differently.
-    if (placeholders.length > 0) {
-      await em
-        .getConnection()
-        .execute(
-          `INSERT INTO ${this.ident(table)} (${columns.map((column) => this.ident(column)).join(',')}) VALUES ${placeholders.join(',')}`,
-          values,
-        );
-    }
+    if (insert) await em.getConnection().execute(insert.sql, insert.values);
 
     // The snapshot row is upserted rather than inserted so a retried batch does
     // not create a second one. What it carries is identity and labels; its
