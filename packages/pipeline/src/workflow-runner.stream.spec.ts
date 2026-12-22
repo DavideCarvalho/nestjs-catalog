@@ -327,3 +327,34 @@ describe('a per-record transform node', () => {
     expect(outcome.written).toBe(ROWS);
   });
 });
+
+describe('a node with several inputs, one of them empty', () => {
+  it('reads every batch of every input once, in edge order', async () => {
+    const { service, stages, observed } = harness('record');
+    const put = (node: string, batch: number) =>
+      stages.set(`${SNAPSHOT}/${node}/${batch}`, [{ id: `${node}-${batch}` }]);
+    for (const [node, batch] of [
+      ['a', 1],
+      ['a', 2],
+      ['c', 1],
+    ] as const)
+      put(node, batch);
+    const ref = (nodeId: string, batches: number) => ({
+      runId: SNAPSHOT,
+      nodeId,
+      batches,
+      rowCount: batches,
+    });
+
+    await service.executeNode({
+      runId: SNAPSHOT,
+      workflowId: 'wf-stream',
+      workflowVersion: 1,
+      nodeId: 'load',
+      principalId: 'ana',
+      inputs: [ref('a', 2), ref('b', 0), ref('c', 1)],
+    } as Parameters<typeof service.executeNode>[0]);
+
+    expect(observed.reads).toEqual(['a/1', 'a/2', 'c/1']);
+  });
+});

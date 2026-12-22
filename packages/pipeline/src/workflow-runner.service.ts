@@ -3483,12 +3483,18 @@ function stagedBatches(
   refs: readonly WorkflowStageRef[],
   ahead = 1,
 ): AsyncGenerator<Array<Record<string, unknown>>> {
-  const wanted = refs.flatMap((ref) =>
-    Array.from({ length: ref.batches }, (_, index) => ({
-      runId: ref.runId,
-      nodeId: ref.nodeId,
-      batch: index + 1,
-    })),
-  );
-  return readAhead(wanted.length, ahead, (index) => store.readStage(wanted[index]));
+  const count = refs.reduce((total, ref) => total + ref.batches, 0);
+  // Walked as the batches are asked for, which `readAhead` does in order, so a
+  // load of any length costs a cursor and not a descriptor per batch.
+  let at = 0;
+  let batch = 0;
+  return readAhead(count, ahead, () => {
+    batch += 1;
+    while (batch > refs[at].batches) {
+      at += 1;
+      batch = 1;
+    }
+    const { runId, nodeId } = refs[at];
+    return store.readStage({ runId, nodeId, batch });
+  });
 }
