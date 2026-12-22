@@ -117,6 +117,16 @@ function parseRef(body: string, key: string): SnapshotRef | undefined {
 }
 
 /**
+ * How many snapshot records are fetched at once.
+ *
+ * A type gains one record per load and none ever leaves, so reading them one
+ * after another costs a round trip to the bucket per load in the type's history,
+ * on every commit. Bounded rather than unlimited so that a long history does not
+ * exhaust the client's sockets, which the store's own reads and writes share.
+ */
+const RECORD_READS_IN_FLIGHT = 16;
+
+/**
  * Every record for a type, parsed and sorted newest-first, tombstones included and no
  * predicate applied.
  *
@@ -132,10 +142,13 @@ function parseRef(body: string, key: string): SnapshotRef | undefined {
 async function readSortedRefs(objects: ObjectStore, typeName: string): Promise<SnapshotRef[]> {
   const keys = await objects.list(`${typePrefix(typeName)}/_snapshots`);
   const refs: SnapshotRef[] = [];
-  for (const key of keys) {
-    const found = await objects.get(key);
-    const parsed = found ? parseRef(found.body, key) : undefined;
-    if (parsed) refs.push(parsed);
+  for (let start = 0; start < keys.length; start += RECORD_READS_IN_FLIGHT) {
+    const chunk = keys.slice(start, start + RECORD_READS_IN_FLIGHT);
+    const bodies = await Promise.all(chunk.map((key) => objects.get(key)));
+    for (const [index, found] of bodies.entries()) {
+      const parsed = found ? parseRef(found.body, chunk[index]) : undefined;
+      if (parsed) refs.push(parsed);
+    }
   }
   refs.sort((left, right) => {
     const byCreatedAt = right.createdAt.localeCompare(left.createdAt);

@@ -56,6 +56,33 @@ describe('objectSnapshotCatalog', () => {
     expect((await catalog.list('ord')).map((each) => each.id)).toEqual(['b', 'c', 'a']);
   });
 
+  it('reads the records of a long history together, a bounded number at a time', async () => {
+    // One GET per load ever made. On a bucket each is a round trip, and this list
+    // is read on every commit.
+    const history = Array.from({ length: 40 }, (_, index) =>
+      ref(`run-${String(index).padStart(2, '0')}`, '2026-01-01T00:00:00.000Z'),
+    );
+    for (const each of history) await catalog.put('long', each);
+    let running = 0;
+    let most = 0;
+    const slow: ObjectStore = {
+      ...objects,
+      async get(key) {
+        running += 1;
+        most = Math.max(most, running);
+        await new Promise((resolve) => setTimeout(resolve, 2));
+        const found = await objects.get(key);
+        running -= 1;
+        return found;
+      },
+    };
+
+    const listed = await objectSnapshotCatalog(slow).list('long');
+
+    expect(listed.map((each) => each.id)).toEqual(history.map((each) => each.id).reverse());
+    expect(most).toBe(16);
+  });
+
   it('breaks a tie on createdAt using id, descending, rather than list order', async () => {
     await catalog.put('tie', ref('b', '2026-04-01T00:00:00.000Z'));
     await catalog.put('tie', ref('a', '2026-04-01T00:00:00.000Z'));
