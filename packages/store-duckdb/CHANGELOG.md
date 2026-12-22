@@ -1,5 +1,11 @@
 # @dudousxd/nestjs-catalog-store-duckdb
 
+## 1.0.1
+
+### Patch Changes
+
+- [#298](https://github.com/DavideCarvalho/nestjs-catalog/pull/298) [`3cb02f6`](https://github.com/DavideCarvalho/nestjs-catalog/commit/3cb02f6a9e077ced3225d40ec28b284eb6017f95) Thanks [@DavideCarvalho](https://github.com/DavideCarvalho)! - Snapshot records are read 16 at a time instead of one after another, so `listSnapshots` and every commit of a type with a long history on S3 stop paying one round trip per load ever made. Batch writes resolve each column name once per batch instead of once per value.
+
 ## 1.0.0
 
 ### Major Changes
