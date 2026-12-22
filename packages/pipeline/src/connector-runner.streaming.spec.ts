@@ -70,6 +70,8 @@ interface Options {
   finalState?: () => Record<string, unknown> | undefined;
   /** Runs the store already holds, so the abandoned-attempt scan has something to find. */
   existingRuns?: ConnectorRun[];
+  /** Stands in for the store's write of each batch, 1-based. */
+  onWrite?: (batch: number) => Promise<void>;
   /** A store that cannot answer the abandoned-attempt scan. */
   breakListRuns?: boolean;
 }
@@ -185,7 +187,10 @@ function harness(options: Options = {}) {
       if (observed.yieldedAtWrite.length === 0) observed.drainedAtFirstWrite = drained;
       observed.yieldedAtWrite.push(yielded);
       observed.batchSizes.push(batch.length);
-      return Promise.resolve({ written: batch.length });
+      const written = { written: batch.length };
+      return options.onWrite
+        ? options.onWrite(observed.batchSizes.length).then(() => written)
+        : Promise.resolve(written);
     },
     carryForwardAsSystem: () => Promise.resolve({ carried: 0, total: rows, from: undefined }),
     commitAsSystem: (principalId: string, _typeName: string, snapshotId: string) =>
@@ -300,6 +305,37 @@ describe('a connector reading a source that streams', () => {
     expect(run.fetched).toBe(ROWS);
     expect(run.written).toBe(ROWS);
     expect(run.status).toBe('succeeded');
+  });
+
+  it('reads one batch while the one before it is written, and never writes two at once', async () => {
+    let writing = 0;
+    let most = 0;
+    const { service, observed } = harness({
+      onWrite: async () => {
+        writing += 1;
+        most = Math.max(most, writing);
+        await new Promise((resolve) => setTimeout(resolve, 2));
+        writing -= 1;
+      },
+    });
+
+    const run = await service.run('c1', 'ana', 'snap-1');
+
+    expect(run.written).toBe(ROWS);
+    expect(most).toBe(1);
+    expect(observed.yieldedAtWrite.slice(0, 3)).toEqual([BATCH, 2 * BATCH, 3 * BATCH]);
+  });
+
+  it('fails on the write that failed, starting no other', async () => {
+    const { service, observed } = harness({
+      onWrite: (batch) =>
+        batch === 2 ? Promise.reject(new Error('disk full')) : Promise.resolve(),
+    });
+
+    const run = await service.run('c1', 'ana', 'snap-1');
+
+    expect(run).toMatchObject({ status: 'failed', error: 'disk full' });
+    expect(observed.batchSizes).toHaveLength(2);
   });
 
   it('counts what arrived and writes only what could be a row', async () => {
