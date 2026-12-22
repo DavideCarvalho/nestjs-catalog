@@ -79,6 +79,7 @@ import {
   codeContext,
   namedEnvironment,
 } from './code-context';
+import { eachInFlight, readAhead } from './in-flight';
 import { EXPECT_SHRINK_LABEL } from './load-expectations';
 import { CatalogStorage } from './media-storage';
 import { PublishService } from './publish.service';
@@ -112,6 +113,13 @@ export { capLines } from './run-logs';
  * you were reading.
  */
 const BATCH_SIZE = 500;
+
+/**
+ * Stage calls allowed to wait together where the node already holds all of its
+ * rows. Under half of a default connection pool, so one node cannot starve the
+ * requests the same process is serving.
+ */
+const STAGE_CALLS_IN_FLIGHT = 4;
 
 /**
  * How much of a node's logging survives into a checkpoint, on both axes.
@@ -1441,7 +1449,8 @@ export class WorkflowRunnerService {
    * The survivors are **coalesced** for the reason the filter gives: a transform
    * that drops most of what it sees would otherwise write thousands of batches
    * of a handful of rows, and the stage store holds a row per batch. The carry
-   * is capped at `BATCH_SIZE`, so the heap holds one input batch, one wire
+   * is capped at `BATCH_SIZE`, so the heap holds two input batches (one being
+   * worked on, one read ahead of it), one wire
    * chunk and one output batch — a constant, whatever the load weighs.
    *
    * ## What is not the same as the connector path
@@ -1527,17 +1536,14 @@ export class WorkflowRunnerService {
    *
    * The counterpart to {@link readInputs}, and the reason it is a generator
    * rather than a method returning an array is the whole of the change: nothing
-   * asks the store for batch `n + 1` until every record of batch `n` has been
+   * asks the store for batch `n + 2` until every record of batch `n` has been
    * handed to the child. That is what carries the back-pressure from the write
    * side all the way to the read side.
    */
   private async *streamInputs(refs: WorkflowStageRef[]): AsyncGenerator<unknown> {
     const store = this.requireStore();
-    for (const ref of refs) {
-      for (let batch = 1; batch <= ref.batches; batch += 1) {
-        const rows = await store.readStage({ runId: ref.runId, nodeId: ref.nodeId, batch });
-        for (const row of rows) yield row;
-      }
+    for await (const rows of stagedBatches(store, refs)) {
+      for (const row of rows) yield row;
     }
   }
 
@@ -1689,17 +1695,14 @@ export class WorkflowRunnerService {
       await store.writeStage({ runId: input.runId, nodeId: node.id, batch: batches, rows });
     };
 
-    for (const ref of input.inputs) {
-      for (let batch = 1; batch <= ref.batches; batch += 1) {
-        const rows = await store.readStage({ runId: ref.runId, nodeId: ref.nodeId, batch });
-        rowsIn += rows.length;
-        for (const row of rows) {
-          if (!workflowFilterMatches(node.predicate, row, note)) continue;
-          kept += 1;
-          carry.push(row);
-        }
-        while (carry.length >= BATCH_SIZE) await flush(carry.splice(0, BATCH_SIZE));
+    for await (const rows of stagedBatches(store, input.inputs)) {
+      rowsIn += rows.length;
+      for (const row of rows) {
+        if (!workflowFilterMatches(node.predicate, row, note)) continue;
+        kept += 1;
+        carry.push(row);
       }
+      while (carry.length >= BATCH_SIZE) await flush(carry.splice(0, BATCH_SIZE));
     }
     if (carry.length > 0) await flush(carry.splice(0, carry.length));
 
@@ -1908,11 +1911,8 @@ export class WorkflowRunnerService {
     };
 
     try {
-      for (const ref of input.inputs) {
-        for (let batch = 1; batch <= ref.batches; batch += 1) {
-          const rows = await store.readStage({ runId: ref.runId, nodeId: ref.nodeId, batch });
-          for (const row of rows) table.push(row);
-        }
+      for await (const rows of stagedBatches(store, input.inputs)) {
+        for (const row of rows) table.push(row);
       }
 
       for (const row of table.emit()) {
@@ -1953,7 +1953,7 @@ export class WorkflowRunnerService {
    * The reference stage is read **once**, into a `Map` keyed by
    * {@link workflowLookupKey} and holding only the values of the named fields.
    * Then the driving stages stream past it a batch at a time, and nothing
-   * accumulates: the heap holds the map plus one batch, whatever the driving side
+   * accumulates: the heap holds the map plus two batches, whatever the driving side
    * weighs. That is why this is a node kind and not a transform — a transform is
    * a function over what it is given, so a join written as one is handed both
    * sides at once, and the whole-batch version of this exact join reached 78% of
@@ -2009,13 +2009,10 @@ export class WorkflowRunnerService {
       await store.writeStage({ runId: input.runId, nodeId: node.id, batch: batches, rows });
     };
 
-    for (const ref of drivingRefs) {
-      for (let batch = 1; batch <= ref.batches; batch += 1) {
-        const rows = await store.readStage({ runId: ref.runId, nodeId: ref.nodeId, batch });
-        tally.rowsIn += rows.length;
-        joinBatch({ node, rows, reference, fields, tally, carry });
-        while (carry.length >= BATCH_SIZE) await flush(carry.splice(0, BATCH_SIZE));
-      }
+    for await (const rows of stagedBatches(store, drivingRefs)) {
+      tally.rowsIn += rows.length;
+      joinBatch({ node, rows, reference, fields, tally, carry });
+      while (carry.length >= BATCH_SIZE) await flush(carry.splice(0, BATCH_SIZE));
     }
     if (carry.length > 0) await flush(carry.splice(0, carry.length));
 
@@ -2091,25 +2088,22 @@ export class WorkflowRunnerService {
     let keyless = 0;
     let repeated = 0;
 
-    for (const ref of refs) {
-      for (let batch = 1; batch <= ref.batches; batch += 1) {
-        const rows = await store.readStage({ runId: ref.runId, nodeId: ref.nodeId, batch });
-        rowsRead += rows.length;
-        for (const row of rows) {
-          const key = workflowLookupKey(row[node.referenceKey]);
-          if (key === undefined) {
-            keyless += 1;
-            continue;
-          }
-          const values = fields.map(([from]) => row[from]);
-          const already = reference.get(key);
-          if (already === undefined) {
-            reference.set(key, values);
-            continue;
-          }
-          repeated += 1;
-          refuseDisagreeingReference(node, key, fields, already, values);
+    for await (const rows of stagedBatches(store, refs)) {
+      rowsRead += rows.length;
+      for (const row of rows) {
+        const key = workflowLookupKey(row[node.referenceKey]);
+        if (key === undefined) {
+          keyless += 1;
+          continue;
         }
+        const values = fields.map(([from]) => row[from]);
+        const already = reference.get(key);
+        if (already === undefined) {
+          reference.set(key, values);
+          continue;
+        }
+        repeated += 1;
+        refuseDisagreeingReference(node, key, fields, already, values);
       }
     }
 
@@ -2161,25 +2155,19 @@ export class WorkflowRunnerService {
     // previous attempt's tail behind in the committed data.
     let batch = 0;
     let written = 0;
-    for (const ref of input.inputs) {
-      for (let number = 1; number <= ref.batches; number += 1) {
-        batch += 1;
-        const rows = await store.readStage({
-          runId: input.runId,
-          nodeId: ref.nodeId,
-          batch: number,
-        });
-        if (rows.length === 0) continue;
-        const result = await this.publish.appendRowsAsSystem(
-          input.principalId,
-          node.targetType,
-          input.runId,
-          rows,
-          labels,
-          batch,
-        );
-        written += result.written;
-      }
+    const staged = input.inputs.map((ref) => ({ ...ref, runId: input.runId }));
+    for await (const rows of stagedBatches(store, staged)) {
+      batch += 1;
+      if (rows.length === 0) continue;
+      const result = await this.publish.appendRowsAsSystem(
+        input.principalId,
+        node.targetType,
+        input.runId,
+        rows,
+        labels,
+        batch,
+      );
+      written += result.written;
     }
 
     // A full load that produced nothing must not commit. The snapshot model
@@ -2263,16 +2251,17 @@ export class WorkflowRunnerService {
     logs: string[],
   ): Promise<WorkflowStageRef> {
     const store = this.requireStore();
-    let batches = 0;
-    for (let index = 0; index < rows.length; index += BATCH_SIZE) {
-      batches += 1;
-      await store.writeStage({
+    const batches = Math.ceil(rows.length / BATCH_SIZE);
+    // Several at once, which nothing downstream can tell: a batch is keyed by
+    // its own number, and no ref names any of them until all of them are in.
+    await eachInFlight(batches, STAGE_CALLS_IN_FLIGHT, (index) =>
+      store.writeStage({
         runId,
         nodeId,
-        batch: batches,
-        rows: rows.slice(index, index + BATCH_SIZE),
-      });
-    }
+        batch: index + 1,
+        rows: rows.slice(index * BATCH_SIZE, (index + 1) * BATCH_SIZE),
+      }),
+    );
 
     await this.clearStaleTail(runId, nodeId, batches, logs);
 
@@ -2402,16 +2391,10 @@ export class WorkflowRunnerService {
   private async readInputs(inputs: WorkflowStageRef[]): Promise<Array<Record<string, unknown>>> {
     const store = this.requireStore();
     const records: Array<Record<string, unknown>> = [];
-    for (const ref of inputs) {
-      for (let batch = 1; batch <= ref.batches; batch += 1) {
-        records.push(
-          ...(await store.readStage({
-            runId: ref.runId,
-            nodeId: ref.nodeId,
-            batch,
-          })),
-        );
-      }
+    // Further ahead than the streaming nodes read, because all of it is about to
+    // be in memory anyway: that is what this method is for.
+    for await (const rows of stagedBatches(store, inputs, STAGE_CALLS_IN_FLIGHT - 1)) {
+      for (const row of rows) records.push(row);
     }
     return records;
   }
@@ -3059,7 +3042,7 @@ function lookupInputs(
  * everything above it is a read, a write or a decision, and everything about
  * *this* is per record. Nothing here holds a batch beyond the one it was given —
  * `carry` is the caller's coalescing buffer and is capped at `BATCH_SIZE` by the
- * caller, so the heap holds the map plus one batch whatever the driving side
+ * caller, so the heap holds the map plus two batches whatever the driving side
  * weighs.
  */
 function joinBatch(work: {
@@ -3486,4 +3469,32 @@ function unverifiedPinLine(
 ): string | undefined {
   if (input.versionDeclared !== false) return undefined;
   return `Nothing verified the pin on ${called}: no live worker announces a version for it, so child run ${input.childRunId} carries the routing default and the tag version:undeclared. It ran rather than being refused — refusing would make every worker on an older SDK uncallable — but the pin met a placeholder. Deploy the callee on a worker that publishes a version.`;
+}
+
+/**
+ * Every staged batch the refs cover, in edge order and then batch order.
+ *
+ * One batch is read ahead of the one being worked on, so a node that writes what
+ * it reads waits for the next read and its own write together instead of in
+ * turn. The bound on memory stays a constant: one more batch of input.
+ */
+function stagedBatches(
+  store: Pick<CatalogStageStore, 'readStage'>,
+  refs: readonly WorkflowStageRef[],
+  ahead = 1,
+): AsyncGenerator<Array<Record<string, unknown>>> {
+  const count = refs.reduce((total, ref) => total + ref.batches, 0);
+  // Walked as the batches are asked for, which `readAhead` does in order, so a
+  // load of any length costs a cursor and not a descriptor per batch.
+  let at = 0;
+  let batch = 0;
+  return readAhead(count, ahead, () => {
+    batch += 1;
+    while (batch > refs[at].batches) {
+      at += 1;
+      batch = 1;
+    }
+    const { runId, nodeId } = refs[at];
+    return store.readStage({ runId, nodeId, batch });
+  });
 }

@@ -8324,6 +8324,9 @@ export interface CatalogStageStore {
    * Idempotent per `(runId, nodeId, batch)`, exactly like the warehouse's own
    * `write`. A retried durable step re-sends its batches and each one replaces
    * itself, so a retry cannot double a node's output.
+   *
+   * May be called again before an earlier call has settled, always for a
+   * different batch. The order those calls finish in does not matter.
    */
   writeStage(input: {
     runId: string;
@@ -8332,7 +8335,10 @@ export interface CatalogStageStore {
     batch: number;
     rows: Array<Record<string, unknown>>;
   }): Promise<{ written: number }>;
-  /** One batch at a time, so reading a stage never means holding all of it. */
+  /**
+   * One batch per call, so reading a stage never means holding all of it. Calls
+   * for different batches may overlap each other, and may overlap a write.
+   */
   readStage(ref: {
     runId: string;
     nodeId: string;

@@ -241,12 +241,13 @@ function transcript(run: ConnectorRun): string {
 }
 
 describe('a per-record transform node', () => {
-  it('writes its first batch after reading one input stage, not all of them', async () => {
-    // The claim in one line. The batch path cannot produce this, because
-    // `readInputs` has to finish before the transform is called at all.
+  it('writes its first batch one input stage ahead, not after all of them', async () => {
+    // The claim in one line: the stage being worked on, plus the one read ahead
+    // of it. The batch path cannot produce this, because `readInputs` has to
+    // finish before the transform is called at all.
     const { observed } = await runGraph('record');
 
-    expect(observed.readAtFirstWrite).toBe(1);
+    expect(observed.readAtFirstWrite).toBe(2);
   });
 
   it('calls the code once per record rather than once with everything', async () => {
@@ -324,5 +325,36 @@ describe('a per-record transform node', () => {
 
     expect(observed.calls).toEqual([ROWS]);
     expect(outcome.written).toBe(ROWS);
+  });
+});
+
+describe('a node with several inputs, one of them empty', () => {
+  it('reads every batch of every input once, in edge order', async () => {
+    const { service, stages, observed } = harness('record');
+    const put = (node: string, batch: number) =>
+      stages.set(`${SNAPSHOT}/${node}/${batch}`, [{ id: `${node}-${batch}` }]);
+    for (const [node, batch] of [
+      ['a', 1],
+      ['a', 2],
+      ['c', 1],
+    ] as const)
+      put(node, batch);
+    const ref = (nodeId: string, batches: number) => ({
+      runId: SNAPSHOT,
+      nodeId,
+      batches,
+      rowCount: batches,
+    });
+
+    await service.executeNode({
+      runId: SNAPSHOT,
+      workflowId: 'wf-stream',
+      workflowVersion: 1,
+      nodeId: 'load',
+      principalId: 'ana',
+      inputs: [ref('a', 2), ref('b', 0), ref('c', 1)],
+    } as Parameters<typeof service.executeNode>[0]);
+
+    expect(observed.reads).toEqual(['a/1', 'a/2', 'c/1']);
   });
 });

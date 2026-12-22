@@ -344,13 +344,14 @@ export class DuckDbWarehouseStore
     const key = batchKey(type.name, options.snapshotId, batch);
     const staging = join(tmpdir(), `catalog-duckdb-${randomUUID()}.ndjson`);
     const loadedAt = new Date().toISOString();
+    const columns = stagedColumns(type);
     try {
       await writeFile(
         staging,
         rows
           .map((row, index) =>
             JSON.stringify(
-              stageRow(type, row, {
+              stageRow(columns, row, {
                 snapshotId: options.snapshotId,
                 principalId: options.principalId,
                 batch,
@@ -726,7 +727,7 @@ export class DuckDbWarehouseStore
    * the type's history — a committed record, which is what a type accumulates, costs nothing
    * here. It is also small against what the two list methods reaching this already pay:
    * `SnapshotCatalog.list` and `listLive` read every record ever written for the type, one GET
-   * each (see that module's own docblock). `findSnapshot` and `currentSnapshot` reach it one ref
+   * each, a bounded number at a time (see that module's own docblock). `findSnapshot` and `currentSnapshot` reach it one ref
    * at a time, so they pay at most one count each.
    */
   private async present(type: CatalogObjectTypeDef, ref: SnapshotRef): Promise<SnapshotRef> {
@@ -1821,6 +1822,17 @@ function stageColumns(type: CatalogObjectTypeDef): string {
   return `{${[...declared, ...reserved].join(', ')}}`;
 }
 
+type StagedColumn = readonly [name: string, column: string, kind: CatalogPropertyDef['type']];
+
+/** Resolved once per batch: a column's name is a function of the property, not of the row. */
+function stagedColumns(type: CatalogObjectTypeDef): StagedColumn[] {
+  return type.properties.map((property) => [
+    property.name,
+    physicalColumn(property.name),
+    property.type,
+  ]);
+}
+
 /**
  * One row, keyed by physical column name and carrying its provenance.
  *
@@ -1829,7 +1841,7 @@ function stageColumns(type: CatalogObjectTypeDef): string {
  * total order silently repeats and skips rows between pages.
  */
 function stageRow(
-  type: CatalogObjectTypeDef,
+  columns: StagedColumn[],
   row: Record<string, unknown>,
   provenance: {
     snapshotId: string;
@@ -1840,9 +1852,7 @@ function stageRow(
   },
 ): Record<string, unknown> {
   const staged: Record<string, unknown> = {};
-  for (const property of type.properties) {
-    staged[physicalColumn(property.name)] = coerce(row[property.name], property.type);
-  }
+  for (const [name, column, kind] of columns) staged[column] = coerce(row[name], kind);
   staged[SNAPSHOT_COLUMN] = provenance.snapshotId;
   staged[PRINCIPAL_COLUMN] = provenance.principalId;
   staged[LOADED_AT_COLUMN] = provenance.loadedAt;
