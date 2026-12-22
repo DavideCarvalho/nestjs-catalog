@@ -55,7 +55,7 @@
     "@nestjs/common": "^12.7.0",
     "@nestjs/core": "^12.7.0",
     "@types/node": "26.6.12",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "//engines": "24, like every package in this repo. It must be at least 22 anyway: this package emits CommonJS (matching @dudousxd/nestjs-catalog's tsconfig, so both compile identically inside a host) while @dudousxd/nestjs-telescope and @dudousxd/nestjs-diagnostics are ESM-only, so loading it needs require(esm) — stable from Node 22.",
   "engines": {
