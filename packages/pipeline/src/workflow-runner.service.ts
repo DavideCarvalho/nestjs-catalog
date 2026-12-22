@@ -80,6 +80,7 @@ import {
   namedEnvironment,
 } from './code-context';
 import { eachInFlight, readAhead } from './in-flight';
+import { LOAD_BATCH_SIZE } from './load-batch-size';
 import { EXPECT_SHRINK_LABEL } from './load-expectations';
 import { CatalogStorage } from './media-storage';
 import { PublishService } from './publish.service';
@@ -112,7 +113,7 @@ export { capLines } from './run-logs';
  * sizes would make "batch 3" mean two things depending on which half of a run
  * you were reading.
  */
-const BATCH_SIZE = 500;
+const BATCH_SIZE = LOAD_BATCH_SIZE;
 
 /**
  * Stage calls allowed to wait together where the node already holds all of its

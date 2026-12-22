@@ -3,6 +3,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ConnectorRunnerService } from './connector-runner.service';
 import { SOURCES } from './sources';
 
+// Small enough that a few batches are a few rows. The value in force is not what these check.
+vi.mock('./load-batch-size', () => ({ LOAD_BATCH_SIZE: 500 }));
+
 /** See the note in `pipeline.module.integration.spec.ts`: the package cannot load here. */
 vi.mock('@dudousxd/nestjs-durable', () => ({
   WorkflowEngine: class WorkflowEngine {},

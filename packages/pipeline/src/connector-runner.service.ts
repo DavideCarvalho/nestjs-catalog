@@ -25,6 +25,7 @@ import {
   codeContext,
   namedEnvironment,
 } from './code-context';
+import { LOAD_BATCH_SIZE } from './load-batch-size';
 import { EXPECT_SHRINK_LABEL } from './load-expectations';
 import { CatalogStorage } from './media-storage';
 import { PublishService } from './publish.service';
@@ -37,7 +38,7 @@ import {
   toRecordStream,
 } from './sources';
 
-const BATCH_SIZE = 500;
+const BATCH_SIZE = LOAD_BATCH_SIZE;
 
 /**
  * How often a long read says something on the process log.
@@ -611,9 +612,9 @@ export class ConnectorRunnerService {
    * one empty batch that would otherwise not exist.
    *
    * **It pulls, and that is what bounds the memory.** The records arrive as an
-   * async iterable, and the next one is not asked for until the batch before it
-   * has been written, so what this holds is at most `BATCH_SIZE` rows however
-   * many the source has. When the source is a real stream — see
+   * async iterable, and a batch is not started until the batch two before it has
+   * been written, so what this holds is at most two batches of `BATCH_SIZE` rows
+   * however many the source has. When the source is a real stream — see
    * {@link fetchSql} — that back-pressure reaches the driver's socket and the
    * whole read is bounded end to end. When it is an array the fetcher already
    * had, this walks it and nothing is copied.
@@ -656,16 +657,19 @@ export class ConnectorRunnerService {
     let written = 0;
     let pending: Array<Record<string, unknown>> = [];
 
+    // The write of the batch before the one being read. One at a time and in
+    // order, but the source is read while it waits: two batches in memory.
+    let writing: Promise<unknown> = Promise.resolve();
     const flush = async (): Promise<void> => {
-      const result = await this.publish.appendRowsAsSystem(
-        principalId,
-        connector.targetType,
-        snapshotId,
-        pending,
-        labels,
-        batch,
-      );
-      written += result.written;
+      await writing;
+      writing = this.publish
+        .appendRowsAsSystem(principalId, connector.targetType, snapshotId, pending, labels, batch)
+        .then((result) => {
+          written += result.written;
+        });
+      // Thrown by the next `await writing`; handled here only so that a source
+      // slower than the failure does not leave a rejection unobserved.
+      writing.catch(() => undefined);
       batch += 1;
       pending = [];
       if (batch % PROGRESS_EVERY_BATCHES === 1 && batch > 1) {
@@ -675,17 +679,24 @@ export class ConnectorRunnerService {
       }
     };
 
-    for await (const record of records) {
-      seen += 1;
-      if (isRowRecord(record)) pending.push(record);
-      if (pending.length >= BATCH_SIZE) await flush();
-    }
+    try {
+      for await (const record of records) {
+        seen += 1;
+        if (isRowRecord(record)) pending.push(record);
+        if (pending.length >= BATCH_SIZE) await flush();
+      }
 
-    // `batch === 1` is "nothing was ever written", which is the condition the
-    // array version spelled as `rows.length === 0`. It is not the same as "the
-    // source read nothing": a full load of a thousand records that were all
-    // strings writes an empty batch too, and did before.
-    if (pending.length > 0 || (batch === 1 && connector.mode !== 'incremental')) await flush();
+      // `batch === 1` is "nothing was ever written", which is the condition the
+      // array version spelled as `rows.length === 0`. It is not the same as "the
+      // source read nothing": a full load of a thousand records that were all
+      // strings writes an empty batch too, and did before.
+      if (pending.length > 0 || (batch === 1 && connector.mode !== 'incremental')) await flush();
+      await writing;
+    } finally {
+      // A source that failed is reported as itself, but never before the write it
+      // overlapped has settled: a retry must not race it.
+      await Promise.allSettled([writing]);
+    }
 
     return { seen, written };
   }
