@@ -50,7 +50,7 @@
     "@nestjs/common": "^12.7.0",
     "@nestjs/core": "^12.7.0",
     "@types/node": "26.6.12",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "dependencies": {
     "@dudousxd/nestjs-diagnostics": ">=0.13.0 <2.0.0"
