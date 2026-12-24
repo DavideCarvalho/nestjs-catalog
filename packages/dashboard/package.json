@@ -73,7 +73,7 @@
     "tailwindcss-animate": "1.0.7",
     "tsup": "9.0.0",
     "typescript": "7.1.2",
-    "vite": "8.4.4"
+    "vite": "8.4.5"
   },
   "peerDependenciesMeta": {
     "react": {
