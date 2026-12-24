@@ -51,7 +51,7 @@
     "@types/node": "26.6.12",
     "cron-parser": "5.11.0",
     "hyparquet": "1.35.3",
-    "hyparquet-writer": "0.18.10",
+    "hyparquet-writer": "0.18.12",
     "typescript": "7.1.2",
     "xlsx": "npm:@e965/xlsx@0.20.3"
   },
