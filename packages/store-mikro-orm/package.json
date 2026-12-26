@@ -43,12 +43,12 @@
   },
   "devDependencies": {
     "@dudousxd/nestjs-catalog": "workspace:*",
-    "@mikro-orm/core": "^7.2.14",
-    "@mikro-orm/decorators": "^7.2.14",
-    "@mikro-orm/mysql": "^7.2.14",
-    "@mikro-orm/postgresql": "^7.2.14",
-    "@mikro-orm/sql": "^7.2.14",
-    "@nestjs/common": "^12.7.0",
+    "@mikro-orm/core": "7.2.14",
+    "@mikro-orm/decorators": "7.2.14",
+    "@mikro-orm/mysql": "7.2.14",
+    "@mikro-orm/postgresql": "7.2.14",
+    "@mikro-orm/sql": "7.2.14",
+    "@nestjs/common": "12.7.0",
     "@types/node": "26.6.12",
     "pg": "8.23.1",
     "typescript": "7.1.2"
