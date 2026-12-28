@@ -41,7 +41,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@dudousxd/nestjs-diagnostics": ">=0.13.0 <2.0.0"
+    "@dudousxd/nestjs-diagnostics": "<2.0.0"
   },
   "peerDependencies": {
     "@dudousxd/nestjs-catalog": ">=0.1.0",
