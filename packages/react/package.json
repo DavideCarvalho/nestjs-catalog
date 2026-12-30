@@ -98,7 +98,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@dudousxd/nestjs-catalog": "workspace:*",
     "@pierre/diffs": "^1.7.3",
-    "@tanstack/react-query": "^5.108.7",
+    "@tanstack/react-query": "^5.109.0",
     "@tanstack/react-table": "^9.3.1",
     "@tiptap/core": "^3.35.2",
     "@tiptap/pm": "^3.35.2",
