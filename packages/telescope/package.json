@@ -51,9 +51,9 @@
   },
   "devDependencies": {
     "@dudousxd/nestjs-catalog": "workspace:*",
-    "@dudousxd/nestjs-telescope": "^5.16.1",
-    "@nestjs/common": "^12.7.0",
-    "@nestjs/core": "^12.7.0",
+    "@dudousxd/nestjs-telescope": "^5.16.3",
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/core": "^12.8.0",
     "@types/node": "26.6.12",
     "typescript": "7.1.2"
   },
