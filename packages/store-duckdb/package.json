@@ -53,7 +53,7 @@
     "@dudousxd/nestjs-catalog": "workspace:*",
     "@nestjs/common": "^12.7.0",
     "@types/node": "26.6.12",
-    "testcontainers": "12.2.3",
+    "testcontainers": "12.2.4",
     "typescript": "7.1.2"
   },
   "engines": {
