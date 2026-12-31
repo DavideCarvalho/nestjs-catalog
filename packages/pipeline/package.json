@@ -44,7 +44,7 @@
     "@dudousxd/nestjs-catalog": "workspace:*",
     "@dudousxd/nestjs-catalog-store-mikro-orm": "workspace:*",
     "@dudousxd/nestjs-durable": "^0.70.2",
-    "@dudousxd/nestjs-durable-core": "^0.108.0",
+    "@dudousxd/nestjs-durable-core": "^1.0.0",
     "@mikro-orm/core": "^7.2.14",
     "@mikro-orm/mysql": "^7.2.14",
     "@nestjs/common": "^12.7.0",
